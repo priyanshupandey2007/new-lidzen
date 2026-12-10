@@ -1,0 +1,137 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      align-items: center;
+      padding: 0 96px;
+      gap: 54px;
+      overflow: hidden;
+    }
+    .s4-kicker { font-family: ui-monospace, monospace; font-size: 28px; color: #bfdbfe; margin-bottom: 16px; }
+    .s4-h2 { font-size: 76px; font-weight: 800; line-height: 1.04; letter-spacing: -0.04em; margin-bottom: 20px; }
+    .s4-note { font-size: 30px; color: #dbeafe; line-height: 1.45; }
+    .mac-frame {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      padding: 12px;
+      border-radius: 26px;
+      background: #0c0d10;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.45);
+    }
+    .mac-display {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 25%, #172546, #090d16 78%);
+      display: flex;
+      flex-direction: column;
+    }
+    .mac-menu {
+      height: 36px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(14, 18, 28, 0.72);
+      font-size: 16px;
+      color: #e2e8f0;
+    }
+    .mac-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78%;
+      background: #000000;
+      border-radius: 0 0 20px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 0;
+      padding: 14px 20px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .s4-vitals {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .s4-vcard {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .s4-vcard span { font-family: ui-monospace, monospace; font-size: 18px; color: #94a3b8; }
+    .s4-vcard strong { font-size: 28px; color: #38bdf8; }
+    .s4-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .s4-pill {
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 16px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-4" data-start="0" data-duration="6.4" data-width="1920" data-height="1080">
+    <div>
+      <div class="s4-kicker">TELEMETRY &amp; AI</div>
+      <h2 class="s4-h2">13 AI tools. Live vitals.</h2>
+      <p class="s4-note">IOKit, Metal, and SMC telemetry, all processed locally.</p>
+    </div>
+    <div class="mac-frame">
+      <div class="mac-display">
+        <div class="mac-menu" data-layout-ignore>
+          <span>lidZen &nbsp; AI Agents</span>
+          <span>Tue 9:41 AM</span>
+        </div>
+        <div id="s4-notch" class="mac-notch" data-layout-ignore>
+          <div class="s4-vitals">
+            <div class="s4-vcard"><span>CPU</span><strong>42%</strong></div>
+            <div class="s4-vcard"><span>MEM</span><strong>28%</strong></div>
+            <div class="s4-vcard"><span>BAT</span><strong>86%</strong></div>
+          </div>
+          <div id="s4-cloud" class="s4-cloud">
+            <span class="s4-pill">Claude Code</span>
+            <span class="s4-pill">Claude Desktop</span>
+            <span class="s4-pill">Codex CLI</span>
+            <span class="s4-pill">ChatGPT</span>
+            <span class="s4-pill">Gemini CLI</span>
+            <span class="s4-pill">Antigravity</span>
+            <span class="s4-pill">Cursor</span>
+            <span class="s4-pill">Windsurf</span>
+            <span class="s4-pill">GitHub Copilot</span>
+            <span class="s4-pill">OpenCode</span>
+            <span class="s4-pill">Ollama</span>
+            <span class="s4-pill">LM Studio</span>
+            <span class="s4-pill">Perplexity</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const root = document.currentScript.parentElement.querySelector("#root");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(root.querySelector("#s4-notch"), { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1)
+      .fromTo(root.querySelectorAll(".s4-pill"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, stagger: 0.1, ease: "power2.out" }, 0.5)
+      .to(root.querySelector("#s4-cloud"), { y: -4, duration: 1.8, ease: "sine.inOut" }, 3.2);
+    window.__timelines["scene-4"] = tl;
+    tl.seek(0);
+  </script>
+</template>

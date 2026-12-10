@@ -1,0 +1,766 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 10,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/scene-1.html\" is missing `data-composition-id`.",
+        "selector": "#scene-1-host",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\priya\\Desktop\\newlidzen\\brag-output-2026-12-09-141057\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/scene-2.html\" is missing `data-composition-id`.",
+        "selector": "#scene-2-host",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\priya\\Desktop\\newlidzen\\brag-output-2026-12-09-141057\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/scene-3.html\" is missing `data-composition-id`.",
+        "selector": "#scene-3-host",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\priya\\Desktop\\newlidzen\\brag-output-2026-12-09-141057\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/scene-4.html\" is missing `data-composition-id`.",
+        "selector": "#scene-4-host",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\priya\\Desktop\\newlidzen\\brag-output-2026-12-09-141057\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/scene-5.html\" is missing `data-composition-id`.",
+        "selector": "#scene-5-host",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\priya\\Desktop\\newlidzen\\brag-output-2026-12-09-141057\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: dm mono. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\priya\\Desktop\\newlidzen\\brag-output-2026-12-09-141057\\composition\\compositions\\scene-1.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: dm mono. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\priya\\Desktop\\newlidzen\\brag-output-2026-12-09-141057\\composition\\compositions\\scene-2.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: dm mono. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\priya\\Desktop\\newlidzen\\brag-output-2026-12-09-141057\\composition\\compositions\\scene-3.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: dm mono. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\priya\\Desktop\\newlidzen\\brag-output-2026-12-09-141057\\composition\\compositions\\scene-4.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: dm mono. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\priya\\Desktop\\newlidzen\\brag-output-2026-12-09-141057\\composition\\compositions\\scene-5.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      }
+    ],
+    "filesScanned": 6
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-notch\" is 0.30s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.30s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "22",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 22,
+    "samples": [
+      1.222,
+      3.667,
+      6.111,
+      8.556,
+      11,
+      13.444,
+      15.889,
+      18.333,
+      20.778
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.08:1; WCAG AA requires 3:1.",
+        "text": "Dead space, put to work.",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(11,13,18)",
+        "ratio": 1.08,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(95,95,95)",
+        "large": true,
+        "selector": "#s1-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1.html",
+        "bbox": {
+          "x": 0,
+          "y": 51,
+          "width": 1920,
+          "height": 99.828125
+        },
+        "time": 1.222,
+        "times": [
+          1.222
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.88:1; WCAG AA requires 4.5:1.",
+        "text": "Core Audio Process Taps · Zero virtual audio drive",
+        "fg": "rgb(51,65,85)",
+        "bg": "rgb(11,13,18)",
+        "ratio": 1.88,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(113,123,137)",
+        "large": false,
+        "selector": "#s2-note",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-2.html",
+        "bbox": {
+          "x": 0,
+          "y": 413,
+          "width": 1920,
+          "height": 29
+        },
+        "time": 6.111,
+        "times": [
+          6.111
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.08:1; WCAG AA requires 3:1.",
+        "text": "lidZen",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(11,13,18)",
+        "ratio": 1.08,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(95,95,95)",
+        "large": true,
+        "selector": "#s5-wordmark",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-5.html",
+        "bbox": {
+          "x": 0,
+          "y": 100,
+          "width": 1920,
+          "height": 108
+        },
+        "time": 20.778,
+        "times": [
+          20.778
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.222,
+      6.111,
+      11,
+      15.889,
+      20.778
+    ],
+    "checked": 46,
+    "passed": 43
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"YOUR MACBOOK NOTCH IS IDLE\" renders at 22 px for 3.25 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "YOUR MACBOOK NOTCH IS IDLE",
+        "selector": "#s1-eyebrow",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1.html",
+        "bbox": {
+          "x": 0,
+          "y": 7.05,
+          "width": 388.97,
+          "height": 29
+        },
+        "time": 0.25,
+        "times": [
+          0.25
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 3.25,
+        "elements": [
+          {
+            "selector": "#s1-eyebrow",
+            "text": "YOUR MACBOOK NOTCH IS IDLE",
+            "fontPx": 22,
+            "time": 0.25,
+            "seconds": 3.25
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"OUTPUT ROUTING\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "OUTPUT ROUTING",
+        "selector": "div.s2-kicker",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-2.html",
+        "bbox": {
+          "x": 41,
+          "y": 99.78,
+          "width": 171.38,
+          "height": 23
+        },
+        "time": 3.625,
+        "times": [
+          3.5,
+          3.625,
+          3.625,
+          4,
+          4.375,
+          4.75
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 5.375,
+        "elements": [
+          {
+            "selector": "div.s2-kicker",
+            "text": "OUTPUT ROUTING",
+            "fontPx": 18,
+            "time": 3.625,
+            "seconds": 5.375
+          },
+          {
+            "selector": "#s2-note",
+            "text": "Core Audio Process Taps · Zero virtual audio drivers",
+            "fontPx": 22,
+            "time": 3.5,
+            "seconds": 5.5
+          },
+          {
+            "selector": "div.s2-bar > span:nth-of-type(1)",
+            "text": "lidZen — Audio Routing",
+            "fontPx": 22,
+            "time": 3.625,
+            "seconds": 5.375
+          },
+          {
+            "selector": "#s2-r1 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Bluetooth Headphones",
+            "fontPx": 22,
+            "time": 4,
+            "seconds": 5
+          },
+          {
+            "selector": "#s2-r2 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "MacBook Speakers",
+            "fontPx": 22,
+            "time": 4.375,
+            "seconds": 4.625
+          },
+          {
+            "selector": "#s2-r3 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "AirPods Pro",
+            "fontPx": 22,
+            "time": 4.75,
+            "seconds": 4.25
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 17 text elements stay under it for 0.5 s or more, the smallest \"CPU LOAD\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "CPU LOAD",
+        "selector": "#s3-telem > div:nth-of-type(1) > small:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3.html",
+        "bbox": {
+          "x": 31,
+          "y": 33.41,
+          "width": 86.41,
+          "height": 23
+        },
+        "time": 9.25,
+        "times": [
+          9,
+          9.25,
+          9.375,
+          9.5,
+          10.25,
+          10.25,
+          10.375,
+          10.375,
+          10.5,
+          10.5,
+          10.625,
+          10.625,
+          10.75,
+          10.75,
+          10.875,
+          10.875,
+          11
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 5.25,
+        "elements": [
+          {
+            "selector": "#s3-telem > div:nth-of-type(1) > small:nth-of-type(1)",
+            "text": "CPU LOAD",
+            "fontPx": 18,
+            "time": 9.25,
+            "seconds": 5.25
+          },
+          {
+            "selector": "#s3-telem > div:nth-of-type(2) > small:nth-of-type(1)",
+            "text": "MEMORY PRESSURE",
+            "fontPx": 18,
+            "time": 9.375,
+            "seconds": 5.125
+          },
+          {
+            "selector": "#s3-telem > div:nth-of-type(3) > small:nth-of-type(1)",
+            "text": "BATTERY HEALTH",
+            "fontPx": 18,
+            "time": 9.5,
+            "seconds": 5
+          },
+          {
+            "selector": "div.s3-ai-grid > div:nth-of-type(1)",
+            "text": "Claude Code",
+            "fontPx": 18,
+            "time": 10.25,
+            "seconds": 4.25
+          },
+          {
+            "selector": "div.s3-ai-grid > div:nth-of-type(2)",
+            "text": "Claude Desktop",
+            "fontPx": 18,
+            "time": 10.25,
+            "seconds": 4.25
+          },
+          {
+            "selector": "div.s3-ai-grid > div:nth-of-type(3)",
+            "text": "Codex CLI",
+            "fontPx": 18,
+            "time": 10.375,
+            "seconds": 4.125
+          },
+          {
+            "selector": "div.s3-ai-grid > div:nth-of-type(4)",
+            "text": "ChatGPT",
+            "fontPx": 18,
+            "time": 10.375,
+            "seconds": 4.125
+          },
+          {
+            "selector": "div.s3-ai-grid > div:nth-of-type(5)",
+            "text": "Gemini CLI",
+            "fontPx": 18,
+            "time": 10.5,
+            "seconds": 4
+          },
+          {
+            "selector": "div.s3-ai-grid > div:nth-of-type(6)",
+            "text": "Antigravity",
+            "fontPx": 18,
+            "time": 10.5,
+            "seconds": 4
+          },
+          {
+            "selector": "div.s3-ai-grid > div:nth-of-type(7)",
+            "text": "Cursor",
+            "fontPx": 18,
+            "time": 10.625,
+            "seconds": 3.875
+          },
+          {
+            "selector": "div.s3-ai-grid > div:nth-of-type(8)",
+            "text": "Windsurf",
+            "fontPx": 18,
+            "time": 10.625,
+            "seconds": 3.875
+          },
+          {
+            "selector": "div.s3-ai-grid > div:nth-of-type(9)",
+            "text": "GitHub Copilot",
+            "fontPx": 18,
+            "time": 10.75,
+            "seconds": 3.75
+          },
+          {
+            "selector": "div.s3-ai-grid > div:nth-of-type(10)",
+            "text": "OpenCode",
+            "fontPx": 18,
+            "time": 10.75,
+            "seconds": 3.75
+          },
+          {
+            "selector": "div.s3-ai-grid > div:nth-of-type(11)",
+            "text": "Ollama",
+            "fontPx": 18,
+            "time": 10.875,
+            "seconds": 3.625
+          },
+          {
+            "selector": "div.s3-ai-grid > div:nth-of-type(12)",
+            "text": "LM Studio",
+            "fontPx": 18,
+            "time": 10.875,
+            "seconds": 3.625
+          },
+          {
+            "selector": "div.s3-ai-grid > div:nth-of-type(13)",
+            "text": "Perplexity",
+            "fontPx": 18,
+            "time": 11,
+            "seconds": 3.5
+          },
+          {
+            "selector": "div.s3-note",
+            "text": "IOKit · Metal · SMC telemetry + 13 AI tools, 100% local",
+            "fontPx": 22,
+            "time": 9,
+            "seconds": 5.5
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.25 s (11.13–14.38 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 11.125,
+        "seconds": 3.25,
+        "floorSeconds": 3,
+        "until": 14.375
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements stay under it for 0.5 s or more, the smallest \"Search clipboard...\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Search clipboard...",
+        "selector": "#s4-c1 > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-4.html",
+        "bbox": {
+          "x": 53,
+          "y": 167.9,
+          "width": 205.2,
+          "height": 23
+        },
+        "time": 14.75,
+        "times": [
+          14.75,
+          14.75,
+          14.875,
+          14.875,
+          15,
+          15,
+          15.375
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 3.75,
+        "elements": [
+          {
+            "selector": "#s4-c1 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Search clipboard...",
+            "fontPx": 18,
+            "time": 14.75,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#s4-c1 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "lidzen.app · Notes · 24m",
+            "fontPx": 18,
+            "time": 14.75,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#s4-c2 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Deck_Final.pdf",
+            "fontPx": 18,
+            "time": 14.875,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#s4-c2 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "AirDrop · Pack .zip · Drag out",
+            "fontPx": 18,
+            "time": 14.875,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#s4-c3 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Ring light on · 1.0x",
+            "fontPx": 18,
+            "time": 15,
+            "seconds": 3.5
+          },
+          {
+            "selector": "#s4-c3 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Eyes stay on the camera lens",
+            "fontPx": 18,
+            "time": 15,
+            "seconds": 3.5
+          },
+          {
+            "selector": "#s4-sig",
+            "text": "Lid-Closed Mode · SIGSTOP / SIGCONT App Freezer",
+            "fontPx": 22,
+            "time": 15.375,
+            "seconds": 3.125
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"18 MB · Zero telemetry · macOS 14.4+ · Apple ...\" renders at 24 px for 3.00 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "18 MB · Zero telemetry · macOS 14.4+ · Apple Silicon",
+        "selector": "#s5-specs",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-5.html",
+        "bbox": {
+          "x": 0,
+          "y": 254.43,
+          "width": 748.81,
+          "height": 31
+        },
+        "time": 19,
+        "times": [
+          19
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 3,
+        "elements": [
+          {
+            "selector": "#s5-specs",
+            "text": "18 MB · Zero telemetry · macOS 14.4+ · Apple Silicon",
+            "fontPx": 24,
+            "time": 19,
+            "seconds": 3
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 176
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

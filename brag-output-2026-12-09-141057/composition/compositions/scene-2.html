@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: radial-gradient(circle at 50% 45%, #e8f0fe 0%, #f5f6f8 68%);
+      color: #0b0d12;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      overflow: hidden;
+    }
+    .s2-orbit {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 760px;
+      height: 320px;
+      border-radius: 50%;
+      border: 2px dashed rgba(37, 99, 235, 0.25);
+      transform: translate(-50%, -50%) rotate(-10deg);
+    }
+    .s2-logo {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      border-radius: 32px;
+      box-shadow: 0 26px 60px rgba(37, 99, 235, 0.28);
+    }
+    .s2-wordmark {
+      position: relative;
+      font-size: 112px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+    .s2-sub {
+      position: relative;
+      font-size: 38px;
+      font-weight: 500;
+      color: #334155;
+    }
+    .s2-sub span { color: #2563eb; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="scene-2" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+    <div id="s2-orbit" class="s2-orbit"></div>
+    <img id="s2-logo" class="s2-logo" src="assets/lidzen-logo.png" alt="lidZen logo" />
+    <div id="s2-wordmark" class="s2-wordmark">lidZen.</div>
+    <div id="s2-sub" class="s2-sub">Your MacBook&apos;s notch, finally <span>useful.</span></div>
+  </div>
+  <script>
+    const root = document.currentScript.parentElement.querySelector("#root");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(root.querySelector("#s2-logo"), { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 0)
+      .fromTo(root.querySelector("#s2-wordmark"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.25)
+      .fromTo(root.querySelector("#s2-sub"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.5)
+      .to(root.querySelector("#s2-orbit"), { rotation: -4, duration: 3.2, ease: "sine.inOut" }, 0.2);
+    window.__timelines["scene-2"] = tl;
+    tl.seek(0);
+  </script>
+</template>

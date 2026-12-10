@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1.0" />
+  <title>lidZen Product Film Renderer</title>
+  <style>
+    :root {
+      --bg-dark: #0b0d12;
+      --bg-light: #f5f6f8;
+      --accent: #2563eb;
+      --accent-bright: #3b82f6;
+      --ink-dark: #f5f6f8;
+      --ink-light: #0b0d12;
+      --muted-dark: #94a3b8;
+      --muted-light: #475569;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      --mono: "SF Mono", "DM Mono", ui-monospace, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--bg-dark);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--bg-dark);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scene-dark {
+      background: var(--bg-dark);
+      color: var(--ink-dark);
+    }
+
+    .scene-light {
+      background: var(--bg-light);
+      color: var(--ink-light);
+    }
+
+    /* Typography */
+    .headline {
+      font-size: 96px;
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      text-align: center;
+    }
+
+    .body-text {
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      text-align: center;
+    }
+
+    .caption-bar {
+      position: absolute;
+      left: 160px;
+      right: 160px;
+      bottom: 64px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.4;
+      z-index: 20;
+    }
+
+    .scene-dark .caption-bar { color: #cbd5e1; }
+    .scene-light .caption-bar { color: #334155; }
+
+    /* Notch always #000 */
+    .mac-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #000000;
+      border-radius: 0 0 28px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 0;
+    }
+
+    .cam-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--accent-bright), #090d16 78%);
+      flex: none;
+    }
+
+    /* Scene 1 */
+    .s1-notch {
+      width: 200px;
+      height: 54px;
+      gap: 14px;
+    }
+
+    /* Scene 2: Now Playing */
+    .s2-notch {
+      width: 720px;
+      height: 112px;
+      padding: 0 36px;
+      justify-content: space-between;
+    }
+    .s2-art {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-bright), #1e3a8a);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .s2-meta {
+      flex: 1;
+      margin-left: 20px;
+      text-align: left;
+    }
+    .s2-meta strong { display: block; font-size: 26px; font-weight: 700; color: #fff; }
+    .s2-meta span { display: block; font-size: 20px; color: #94a3b8; }
+    .s2-wave {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 44px;
+    }
+    .s2-wave i {
+      display: block;
+      width: 6px;
+      border-radius: 99px;
+      background: var(--accent-bright);
+    }
+
+    /* Scene 3: Per-App Audio Window */
+    .swift-window {
+      width: 1120px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 36px 90px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+    .swift-titlebar {
+      height: 58px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      background: #fafafa;
+    }
+    .traffic-dots { display: flex; gap: 10px; }
+    .traffic-dots i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+    .td-r { background: #ff5f57; }
+    .td-y { background: #febc2e; }
+    .td-g { background: #28c840; }
+    .swift-title { font-size: 22px; font-weight: 600; color: #0b0d12; }
+    .audio-body { padding: 34px 40px; display: flex; flex-direction: column; gap: 26px; }
+    .audio-kicker {
+      font-family: var(--mono);
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+    .audio-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .audio-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .audio-app { font-size: 30px; font-weight: 600; color: #0b0d12; }
+    .audio-chip {
+      padding: 8px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #f8fafc;
+      font-size: 24px;
+      font-weight: 500;
+      color: #1e293b;
+    }
+    .audio-meter {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .audio-meter i {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+    .perm-note {
+      margin-top: 22px;
+      font-family: var(--mono);
+      font-size: 20px;
+      color: #475569;
+    }
+
+    /* Scene 4: Telemetry */
+    .telem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 420px);
+      gap: 32px;
+    }
+    .telem-card {
+      padding: 44px 36px;
+      border-radius: 24px;
+      background: #131722;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+    }
+    .telem-card small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 20px;
+      color: #94a3b8;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+    .telem-card strong {
+      display: block;
+      font-size: 96px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--accent-bright);
+      margin-bottom: 16px;
+    }
+    .telem-card span {
+      font-size: 24px;
+      color: #cbd5e1;
+    }
+
+    /* Scene 5: 13 AI Tools + Heatmap */
+    .ai-panel {
+      width: 1360px;
+      padding: 40px 44px;
+      border-radius: 24px;
+      background: #131722;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .ai-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .ai-tool-pill {
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 22px;
+      font-weight: 600;
+      color: #f5f6f8;
+      text-align: center;
+    }
+    .ai-heatmap {
+      display: grid;
+      grid-template-columns: repeat(26, 1fr);
+      gap: 8px;
+    }
+    .ai-heatmap i {
+      display: block;
+      aspect-ratio: 1;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .ai-heatmap i.mid { background: rgba(37, 99, 235, 0.45); }
+    .ai-heatmap i.hot { background: var(--accent-bright); }
+
+    /* Scene 6: Utility Montage */
+    .montage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 440px);
+      gap: 32px;
+    }
+    .montage-card {
+      padding: 32px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+      text-align: left;
+    }
+    .montage-card h3 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #0b0d12;
+    }
+    .montage-preview {
+      height: 240px;
+      border-radius: 16px;
+      background: #0b0d12;
+      padding: 20px;
+      color: #f5f6f8;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .clip-line {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      font-family: var(--mono);
+      font-size: 18px;
+    }
+    .shelf-drop {
+      height: 100%;
+      border: 2px dashed rgba(59, 130, 246, 0.6);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 20px;
+      color: #93c5fd;
+    }
+    .mirror-ring-box {
+      height: 100%;
+      border-radius: 14px;
+      border: 4px solid #ffffff;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #171a22;
+    }
+    .mirror-grid-line { position: absolute; background: rgba(255, 255, 255, 0.16); }
+    .mirror-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.7);
+      font-family: var(--mono);
+      font-size: 16px;
+    }
+
+    /* Scene 7: Lid-Closed & App Freezer */
+    .lid-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+    .lid-graphic {
+      width: 340px;
+      height: 190px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .lid-top {
+      width: 280px;
+      height: 150px;
+      border: 6px solid #475569;
+      border-radius: 14px;
+      background: #111622;
+      transform-origin: bottom center;
+    }
+    .lid-base {
+      width: 320px;
+      height: 18px;
+      border-radius: 4px 4px 12px 12px;
+      background: #64748b;
+    }
+    .sig-pill {
+      padding: 12px 26px;
+      border-radius: 99px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      font-family: var(--mono);
+      font-size: 24px;
+      color: #93c5fd;
+    }
+
+    /* Scene 8: End Card */
+    .end-card {
+      gap: 28px;
+    }
+    .end-wordmark {
+      font-size: 112px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      color: #ffffff;
+    }
+    .end-price {
+      font-size: 36px;
+      font-weight: 500;
+      color: #e2e8f0;
+    }
+    .end-specs {
+      font-family: var(--mono);
+      font-size: 24px;
+      color: #94a3b8;
+    }
+    .end-btn {
+      margin-top: 12px;
+      padding: 20px 48px;
+      border-radius: 99px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <!-- Scene 1: 0–3s -->
+    <section id="s1" class="scene scene-dark">
+      <div id="s1-notch" class="mac-notch s1-notch">
+        <span class="cam-dot"></span>
+      </div>
+      <div class="caption-bar">Your MacBook notch is idle.</div>
+    </section>
+
+    <!-- Scene 2: 3–7s -->
+    <section id="s2" class="scene scene-dark">
+      <div id="s2-notch" class="mac-notch s2-notch">
+        <div class="s2-art"></div>
+        <div class="s2-meta">
+          <strong>Midnight City</strong>
+          <span>M83 · Now Playing</span>
+        </div>
+        <div class="s2-wave" id="s2-wave">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div id="s2-headline" class="headline">Dead space, put to work.</div>
+    </section>
+
+    <!-- Scene 3: 7–12s -->
+    <section id="s3" class="scene scene-light">
+      <div class="swift-window">
+        <div class="swift-titlebar">
+          <div class="traffic-dots"><i class="td-r"></i><i class="td-y"></i><i class="td-g"></i></div>
+          <span class="swift-title">lidZen — Audio Routing</span>
+        </div>
+        <div class="audio-body">
+          <div class="audio-kicker">OUTPUT ROUTING</div>
+          <div id="ar-1" class="audio-row">
+            <div class="audio-row-top">
+              <span class="audio-app">Google Chrome</span>
+              <span class="audio-chip">Bluetooth Headphones</span>
+            </div>
+            <div class="audio-meter"><i id="am-1" style="width: 68%"></i></div>
+          </div>
+          <div id="ar-2" class="audio-row">
+            <div class="audio-row-top">
+              <span class="audio-app">Spotify</span>
+              <span class="audio-chip">MacBook Speakers</span>
+            </div>
+            <div class="audio-meter"><i id="am-2" style="width: 54%"></i></div>
+          </div>
+          <div id="ar-3" class="audio-row">
+            <div class="audio-row-top">
+              <span class="audio-app">Zoom</span>
+              <span class="audio-chip">AirPods Pro</span>
+            </div>
+            <div class="audio-meter"><i id="am-3" style="width: 62%"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="perm-note">Screen &amp; System Audio Recording permission requested only when Per-App Audio Routing is on.</div>
+      <div class="caption-bar">Route each app to a different output. No virtual drivers.</div>
+    </section>
+
+    <!-- Scene 4: 12–16s -->
+    <section id="s4" class="scene scene-dark">
+      <div class="telem-grid">
+        <div class="telem-card">
+          <small>CPU LOAD</small>
+          <strong id="t-cpu">0%</strong>
+          <span>Apple Silicon cores</span>
+        </div>
+        <div class="telem-card">
+          <small>MEMORY PRESSURE</small>
+          <strong id="t-mem">0%</strong>
+          <span>Unified memory</span>
+        </div>
+        <div class="telem-card">
+          <small>BATTERY HEALTH</small>
+          <strong id="t-bat">0%</strong>
+          <span>Cycle telemetry</span>
+        </div>
+      </div>
+      <div class="caption-bar">Real-time vitals from IOKit, Metal, and SMC.</div>
+    </section>
+
+    <!-- Scene 5: 16–20s -->
+    <section id="s5" class="scene scene-dark">
+      <div class="ai-panel">
+        <div class="ai-tools-grid" id="ai-tools-grid">
+          <div class="ai-tool-pill">Claude Code</div>
+          <div class="ai-tool-pill">Claude Desktop</div>
+          <div class="ai-tool-pill">OpenAI Codex CLI</div>
+          <div class="ai-tool-pill">ChatGPT</div>
+          <div class="ai-tool-pill">Gemini CLI</div>
+          <div class="ai-tool-pill">Antigravity</div>
+          <div class="ai-tool-pill">Cursor</div>
+          <div class="ai-tool-pill">Windsurf</div>
+          <div class="ai-tool-pill">GitHub Copilot</div>
+          <div class="ai-tool-pill">OpenCode</div>
+          <div class="ai-tool-pill">Ollama</div>
+          <div class="ai-tool-pill">LM Studio</div>
+          <div class="ai-tool-pill">Perplexity</div>
+        </div>
+        <div class="ai-heatmap" id="ai-heatmap"></div>
+      </div>
+      <div class="caption-bar">Track your AI usage across 13 tools.</div>
+    </section>
+
+    <!-- Scene 6: 20–24s -->
+    <section id="s6" class="scene scene-light">
+      <div class="montage-grid">
+        <div id="m-1" class="montage-card">
+          <h3>Clipboard History</h3>
+          <div class="montage-preview">
+            <div class="clip-line">Search clipboard...</div>
+            <div class="clip-line">lidzen.app · Notes · 24m</div>
+            <div class="clip-line">hosts · Claude · 29m</div>
+          </div>
+        </div>
+        <div id="m-2" class="montage-card">
+          <h3>Drag-and-Drop Shelf</h3>
+          <div class="montage-preview">
+            <div class="shelf-drop">
+              <strong>Deck_Final.pdf</strong>
+              <span>AirDrop · Pack .zip · Drag out</span>
+            </div>
+          </div>
+        </div>
+        <div id="m-3" class="montage-card">
+          <h3>Mirror with Ring Light</h3>
+          <div class="montage-preview">
+            <div class="mirror-ring-box">
+              <span class="mirror-tag">Ring light on · 1.0x</span>
+              <i class="mirror-grid-line" style="left:33.3%;top:0;bottom:0;width:1px"></i>
+              <i class="mirror-grid-line" style="left:66.6%;top:0;bottom:0;width:1px"></i>
+              <i class="mirror-grid-line" style="top:33.3%;left:0;right:0;height:1px"></i>
+              <i class="mirror-grid-line" style="top:66.6%;left:0;right:0;height:1px"></i>
+              <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M5 20a7 7 0 0 1 14 0" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="caption-bar">Clipboard, shelf, and camera check, built in.</div>
+    </section>
+
+    <!-- Scene 7: 24–27s -->
+    <section id="s7" class="scene scene-dark">
+      <div class="lid-stage">
+        <div class="lid-graphic">
+          <div id="lid-top" class="lid-top"></div>
+          <div class="lid-base"></div>
+        </div>
+        <div class="sig-pill">SIGSTOP / SIGCONT · Background App Freezer</div>
+      </div>
+      <div class="caption-bar">Music keeps playing with the lid closed.</div>
+    </section>
+
+    <!-- Scene 8: 27–30s -->
+    <section id="s8" class="scene scene-dark end-card">
+      <div class="end-wordmark">lidZen</div>
+      <div class="end-price">One-time purchase · ₹699 (One Mac) · ₹999 (Two Macs)</div>
+      <div class="end-specs">100% local · zero telemetry · macOS 14.4+ · Apple Silicon</div>
+      <div class="end-btn">Get lidZen</div>
+    </section>
+  </div>
+
+  <script>
+    const heatmap = document.getElementById('ai-heatmap');
+    for (let i = 0; i < 52; i++) {
+      const cell = document.createElement('i');
+      if (i > 38 || i % 7 === 0) cell.className = 'hot';
+      else if (i % 3 === 0) cell.className = 'mid';
+      heatmap.appendChild(cell);
+    }
+
+    const easeOut = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+
+    const scenes = [
+      { el: document.getElementById('s1'), start: 0, end: 3 },
+      { el: document.getElementById('s2'), start: 3, end: 7 },
+      { el: document.getElementById('s3'), start: 7, end: 12 },
+      { el: document.getElementById('s4'), start: 12, end: 16 },
+      { el: document.getElementById('s5'), start: 16, end: 20 },
+      { el: document.getElementById('s6'), start: 20, end: 24 },
+      { el: document.getElementById('s7'), start: 24, end: 27 },
+      { el: document.getElementById('s8'), start: 27, end: 30.1 },
+    ];
+
+    const fade = 0.4; // 12 frames at 30fps
+
+    window.renderFrame = function (t) {
+      for (let i = 0; i < scenes.length; i++) {
+        const s = scenes[i];
+        let op = 0;
+        const fadeOutEnd = i < scenes.length - 1 ? s.end + fade : s.end;
+        if (t >= s.start && t <= fadeOutEnd) {
+          op = 1;
+          if (i > 0 && t < s.start + fade) {
+            op = (t - s.start) / fade;
+          } else if (i < scenes.length - 1 && t > s.end) {
+            op = 1 - (t - s.end) / fade;
+          }
+        }
+        s.el.style.opacity = Math.max(0, Math.min(1, op)).toFixed(4);
+      }
+
+      // Scene 1: 0–3s notch appears & expands slightly
+      if (t <= 3.4) {
+        const p = easeOut(t / 1.8);
+        const w = 200 + p * 44;
+        const s1n = document.getElementById('s1-notch');
+        s1n.style.width = `${w.toFixed(1)}px`;
+        s1n.style.opacity = (0.35 + 0.65 * easeOut(t / 0.5)).toFixed(3);
+      }
+
+      // Scene 2: 3–7s Now Playing waveform + headline
+      if (t >= 2.6 && t <= 7.4) {
+        const local = Math.max(0, t - 3);
+        const p = easeOut(local / 0.6);
+        const s2n = document.getElementById('s2-notch');
+        s2n.style.transform = `translateX(-50%) scale(${(0.92 + 0.08 * p).toFixed(3)})`;
+        const bars = document.getElementById('s2-wave').children;
+        for (let b = 0; b < bars.length; b++) {
+          const h = 14 + 26 * (0.5 + 0.5 * Math.sin(t * 7 + b * 1.1));
+          bars[b].style.height = `${h.toFixed(1)}px`;
+        }
+        const h2 = document.getElementById('s2-headline');
+        h2.style.opacity = p.toFixed(3);
+        h2.style.transform = `translateY(${((1 - p) * 20).toFixed(1)}px)`;
+      }
+
+      // Scene 3: 7–12s Per-App Audio rows & meters
+      if (t >= 6.6 && t <= 12.4) {
+        const local = Math.max(0, t - 7);
+        const rows = ['ar-1', 'ar-2', 'ar-3'];
+        rows.forEach((id, idx) => {
+          const rp = easeOut((local - idx * 0.35) / 0.5);
+          const el = document.getElementById(id);
+          el.style.opacity = rp.toFixed(3);
+          el.style.transform = `translateY(${((1 - rp) * 16).toFixed(1)}px)`;
+        });
+        document.getElementById('am-1').style.width = `${(55 + 22 * Math.sin(t * 4)).toFixed(1)}%`;
+        document.getElementById('am-2').style.width = `${(48 + 24 * Math.sin(t * 4 + 1.4)).toFixed(1)}%`;
+        document.getElementById('am-3').style.width = `${(52 + 20 * Math.sin(t * 4 + 2.6)).toFixed(1)}%`;
+      }
+
+      // Scene 4: 12–16s Telemetry count-up
+      if (t >= 11.6 && t <= 16.4) {
+        const local = Math.max(0, t - 12);
+        const p = easeOut(local / 1.4);
+        document.getElementById('t-cpu').textContent = `${Math.round(42 * p)}%`;
+        document.getElementById('t-mem').textContent = `${Math.round(28 * p)}%`;
+        document.getElementById('t-bat').textContent = `${Math.round(86 * p)}%`;
+      }
+
+      // Scene 5: 16–20s 13 AI tools fade in + heatmap
+      if (t >= 15.6 && t <= 20.4) {
+        const local = Math.max(0, t - 16);
+        const pills = document.getElementById('ai-tools-grid').children;
+        for (let i = 0; i < pills.length; i++) {
+          const pp = easeOut((local - i * 0.08) / 0.4);
+          pills[i].style.opacity = pp.toFixed(3);
+        }
+        const hmP = easeOut((local - 1.1) / 0.6);
+        document.getElementById('ai-heatmap').style.opacity = hmP.toFixed(3);
+      }
+
+      // Scene 6: 20–24s Utility montage 3 cards
+      if (t >= 19.6 && t <= 24.4) {
+        const local = Math.max(0, t - 20);
+        ['m-1', 'm-2', 'm-3'].forEach((id, idx) => {
+          const mp = easeOut((local - idx * 0.25) / 0.45);
+          const el = document.getElementById(id);
+          el.style.opacity = mp.toFixed(3);
+          el.style.transform = `translateY(${((1 - mp) * 20).toFixed(1)}px)`;
+        });
+      }
+
+      // Scene 7: 24–27s Lid closes
+      if (t >= 23.6 && t <= 27.4) {
+        const local = Math.max(0, t - 24);
+        const cp = easeOut(local / 1.2);
+        const deg = -cp * 82;
+        document.getElementById('lid-top').style.transform = `perspective(700px) rotateX(${deg.toFixed(1)}deg)`;
+      }
+    };
+
+    window.renderLoopFrame = function (t) {
+      // 6s seamless loop covering Scene 2 (0–2.5s) and Scene 3 (2.5–6s)
+      const mapped = t < 2.5 ? 3 + (t / 2.5) * 4 : 7 + ((t - 2.5) / 3.5) * 5;
+      window.renderFrame(mapped);
+    };
+  </script>
+</body>
+</html>

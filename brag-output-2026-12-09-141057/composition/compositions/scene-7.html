@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: radial-gradient(circle at 50% 42%, #172544, #0b0d12 70%);
+      color: #f5f6f8;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      overflow: hidden;
+    }
+    .s7-logo { width: 112px; height: 112px; border-radius: 28px; box-shadow: 0 24px 60px rgba(37, 99, 235, 0.35); }
+    .s7-wordmark { font-size: 118px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+    .s7-sub { font-size: 38px; font-weight: 500; color: #cbd5e1; }
+    .s7-btn {
+      margin-top: 8px;
+      padding: 18px 46px;
+      border-radius: 99px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 700;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-7" data-start="0" data-duration="3.2" data-width="1920" data-height="1080">
+    <img id="s7-logo" class="s7-logo" src="assets/lidzen-logo.png" alt="lidZen logo" />
+    <div id="s7-wordmark" class="s7-wordmark">lidZen</div>
+    <div id="s7-sub" class="s7-sub">Your MacBook&apos;s notch, put to work.</div>
+    <div id="s7-btn" class="s7-btn">Get lidZen</div>
+  </div>
+  <script>
+    const root = document.currentScript.parentElement.querySelector("#root");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo([root.querySelector("#s7-logo"), root.querySelector("#s7-wordmark")], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.1, ease: "power3.out" }, 0.05)
+      .fromTo([root.querySelector("#s7-sub"), root.querySelector("#s7-btn")], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.1, ease: "power3.out" }, 0.25);
+    window.__timelines["scene-7"] = tl;
+    tl.seek(0);
+  </script>
+</template>

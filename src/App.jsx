@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { LANGUAGES, TRANSLATIONS } from './i18n';
+import ProductScreen from './components/ProductScreen';
 import {
   Activity,
   ArrowDownRight,
@@ -39,7 +40,6 @@ import {
   Sparkles,
   Sun,
   Volume2,
-  Zap,
 } from 'lucide-react';
 
 const TRACKS = [
@@ -63,69 +63,6 @@ const TRACKS = [
   },
 ];
 
-const FEATURES = [
-  {
-    id: 'notch',
-    label: 'Dynamic Notch',
-    kicker: '01',
-    title: 'A calmer way to keep up.',
-    body: 'Now Playing, a hardware ring, a wheel-dialer timer, quick notes, weather, and your file tray — always one gesture away.',
-    points: [
-      'Now Playing for Spotify and Apple Music',
-      'Wheel timer with live notch countdown',
-      'Five switchable widgets, zero clutter',
-    ],
-  },
-  {
-    id: 'audio',
-    label: 'Per-App Audio',
-    kicker: '02',
-    title: 'Every app. Its own lane.',
-    body: 'Send Chrome to headphones and Spotify to speakers at once. Tune every app from 0–150% without virtual audio drivers.',
-    points: [
-      'Native Core Audio Process Taps',
-      'Smart browser grouping per browser',
-      'Hot-plug fallback and automatic restore',
-    ],
-  },
-  {
-    id: 'vitals',
-    label: 'Live Hardware',
-    kicker: '03',
-    title: 'Know what your Mac knows.',
-    body: 'See the quiet signals that matter: CPU and GPU temperature, fan speed, disk activity, power, and memory pressure.',
-    points: [
-      'IOKit / Metal / SMC telemetry',
-      'Real fan RPM and disk read/write',
-      'Two-by-two vitals rings',
-    ],
-  },
-  {
-    id: 'ai',
-    label: 'AI Quotas',
-    kicker: '04',
-    title: 'Your limits, in view.',
-    body: 'Keep a clean read on the AI tools you use. Remaining quotas, reset timers, and exhausted alerts live alongside your workflow.',
-    points: [
-      'Claude Code, Codex CLI, Gemini CLI, Cursor',
-      'Remaining percentage and reset countdowns',
-      'Standby visibility when the notch is closed',
-    ],
-  },
-  {
-    id: 'lid',
-    label: 'Lid Closed',
-    kicker: '05',
-    title: 'Close the lid. Keep going.',
-    body: 'Keep audio playing with the lid closed, while battery safeguards stay in place. Freeze heavy background apps when you need the headroom.',
-    points: [
-      '0W display power in lid-closed mode',
-      'SIGSTOP / SIGCONT app freezer',
-      'macOS system-app protection',
-    ],
-  },
-];
-
 const AI_AGENTS = ['Claude Code', 'Codex CLI', 'Gemini CLI', 'Cursor', 'Ollama'];
 
 const SITE_CONFIG = {
@@ -144,38 +81,6 @@ const HARDWARE_STATS = [
   { label: 'BAT', value: '86%', detail: 'Battery health' },
 ];
 
-const FAQ_ITEMS = [
-  [
-    'Why is routing per browser and not per tab?',
-    'Browsers expose audio at the application level, so lidZen routes each browser as one clean source rather than pretending every tab is a separate app.',
-  ],
-  [
-    'How do I grant Screen & System Audio Recording?',
-    'When you turn on Per-App Audio, lidZen asks for the macOS permission it needs. It never requests that permission before you enable the module.',
-  ],
-  [
-    'What does lid-closed mode do?',
-    'It keeps audio playing while the display is closed, with battery safeguards and no display power draw.',
-  ],
-  [
-    'Does any data leave my Mac?',
-    'No. lidZen is designed around zero telemetry collection and local-only processing.',
-  ],
-  [
-    'Which AI tools are supported?',
-    'Claude Code, Claude Desktop, OpenAI Codex CLI, ChatGPT, Gemini CLI, Antigravity, Cursor, Windsurf, GitHub Copilot, OpenCode, Ollama, LM Studio, and Perplexity.',
-  ],
-];
-
-function formatTime(seconds) {
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  const secs = seconds % 60;
-  return hours > 0
-    ? `${hours}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
-    : `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-}
-
 const CALENDAR_HOLIDAYS = {
   '2026-11-26': { label: 'Thanksgiving Day', type: 'holiday' },
   '2026-12-06': { label: 'lidZen 1.4 Release', type: 'event' },
@@ -187,6 +92,42 @@ const CALENDAR_HOLIDAYS = {
   '2026-12-31': { label: "New Year's Eve", type: 'holiday' },
   '2027-01-01': { label: "New Year's Day", type: 'holiday' },
 };
+
+const WALKTHROUGH_STEPS = [
+  {
+    badge: 'STEP 01 · BEFORE LIDZEN',
+    title: 'An empty Mac notch.',
+    detail:
+      'You get no media controls, no system stats, no per-app audio, and no AI quota view.',
+  },
+  {
+    badge: 'STEP 02 · ACTIVATE LIDZEN',
+    title: 'Open lidZen once.',
+    detail:
+      'The notch picks up music and CPU temperature, and the lidZen icon shows up in your menu bar.',
+  },
+  {
+    badge: 'STEP 03 · THE DYNAMIC NOTCH',
+    title: 'Hover or click the notch.',
+    detail:
+      'Play or pause Spotify and Apple Music, check RAM, spin the timer, and view calendar holidays.',
+  },
+  {
+    badge: 'STEP 04 · MENU BAR & BEYOND',
+    title: 'Everything in your menu bar.',
+    detail:
+      'CPU graphs, per-app audio routing, AI agent quotas, and 0W lid-closed playback.',
+  },
+];
+
+function formatTime(seconds) {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const secs = seconds % 60;
+  return hours > 0
+    ? `${hours}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
+    : `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
 
 function CalendarWidget() {
   const [selectedIso, setSelectedIso] = useState('2026-12-07');
@@ -382,9 +323,7 @@ function StudioPanel({
             <>
               <small>{activeWidget.toUpperCase()}</small>
               <strong>
-                {activeWidget === 'Tasks'
-                  ? '3 tasks remaining'
-                  : '68% remaining'}
+                {activeWidget === 'Tasks' ? '3 tasks remaining' : '68% remaining'}
               </strong>
               <span>
                 {activeWidget === 'AI Quota'
@@ -687,7 +626,6 @@ function TimerDial({ timer, setTimer, running, setRunning }) {
   };
 
   const handlePointerMove = (e) => updateFromClientX(e.clientX);
-
   const handlePointerUp = () => {
     dragRef.current = null;
   };
@@ -1035,32 +973,1446 @@ function ChromeIcon() {
   return <span className="chrome-icon">●</span>;
 }
 
-const WALKTHROUGH_STEPS = [
+const SUITE_DOCK_TOOLS = [
+  { id: 'home', label: 'Home & Live Notch' },
+  { id: 'stats', label: 'Claude & AI Usage' },
+  { id: 'notes', label: 'Quick Notes' },
+  { id: 'shelf', label: 'Shelf · AirDrop & Zip' },
+  { id: 'clipboard', label: 'Clipboard History' },
+  { id: 'timer', label: 'Timer & Resting State' },
+];
+
+const SUITE_HEATMAP_HOT = new Set([10, 11, 22, 23, 33, 34, 35, 44, 45, 46, 47]);
+const SUITE_HEATMAP_MID = new Set([8, 9, 20, 21, 31, 32, 42, 43]);
+
+const CINEMA_FEATURES = [
   {
-    badge: 'STEP 01 · BEFORE LIDZEN',
-    title: 'An empty Mac notch.',
-    detail:
-      'You get no media controls, no system stats, no per-app audio, and no AI quota view.',
+    id: 'ai-usage',
+    label: 'AI Usage',
+    metric: '655.2M tokens · 13 AI agents',
+    detail: 'Claude, Gemini, Cursor, ChatGPT, DeepSeek & Ollama',
   },
   {
-    badge: 'STEP 02 · ACTIVATE LIDZEN',
-    title: 'Open lidZen once.',
-    detail:
-      'The notch picks up music and CPU temperature, and the lidZen icon shows up in your menu bar.',
+    id: 'screentime',
+    label: 'Screen Time',
+    metric: '5h 3m today · 17 apps',
+    detail: 'Most used: Claude · 7-day breakdown live',
   },
   {
-    badge: 'STEP 03 · THE DYNAMIC NOTCH',
-    title: 'Hover or click the notch.',
-    detail:
-      'Play or pause Spotify and Apple Music, check RAM, spin the timer, and view calendar holidays.',
+    id: 'clipboard',
+    label: 'Clipboard',
+    metric: 'Image 2920×1462 · Chrome · 21m',
+    detail: 'Full-text search across text, links & files',
   },
   {
-    badge: 'STEP 04 · MENU BAR & BEYOND',
-    title: 'Everything in your menu bar.',
-    detail:
-      'CPU graphs, per-app audio routing, AI agent quotas, and 0W lid-closed playback.',
+    id: 'convert',
+    label: 'Convert',
+    metric: 'JPEG · 88% quality',
+    detail: 'Convert images locally without uploading',
+  },
+  {
+    id: 'shelf',
+    label: 'Shelf',
+    metric: 'Drop files · Drag anywhere',
+    detail: 'Pin files, AirDrop, or drag out to another app',
+  },
+  {
+    id: 'mirror',
+    label: 'Mirror',
+    metric: 'Ring light on · 1.0× framing grid',
+    detail: 'Quick camera check before calls — auto-off on exit',
+  },
+  {
+    id: 'prompter',
+    label: 'Teleprompter',
+    metric: 'Scrolling under camera lens',
+    detail: 'Click to pause mid-sentence & resume anytime',
   },
 ];
+
+const FINALE_TILES = [
+  { kind: 'logo', label: 'lidZen', x: -12, y: -92, rot: -4, delay: '0.78s' },
+  { kind: 'claude', label: 'Claude Usage', x: -245, y: 12, rot: -14, delay: '0.02s' },
+  { kind: 'audio', label: 'Audio Routing', x: -158, y: 6, rot: 9, delay: '0.08s' },
+  { kind: 'music', label: 'Now Playing', x: -72, y: 14, rot: -8, delay: '0.14s' },
+  { kind: 'cpu', label: 'CPU 42%', x: 16, y: 4, rot: 7, delay: '0.20s' },
+  { kind: 'screentime', label: 'Screen Time', x: 104, y: 12, rot: -11, delay: '0.26s' },
+  { kind: 'clipboard', label: 'Clipboard', x: 192, y: 8, rot: 13, delay: '0.32s' },
+  { kind: 'caps', label: 'Caps Lock', x: -204, y: -48, rot: 11, delay: '0.38s' },
+  { kind: 'airdrop', label: 'AirDrop Shelf', x: -112, y: -54, rot: -10, delay: '0.44s' },
+  { kind: 'mirror', label: 'Mirror', x: 78, y: -52, rot: 9, delay: '0.50s' },
+  { kind: 'prompter', label: 'Teleprompter', x: 168, y: -46, rot: -13, delay: '0.56s' },
+  { kind: 'battery', label: '86% Battery', x: -22, y: -44, rot: 5, delay: '0.62s' },
+];
+
+function FinaleTileArt({ kind }) {
+  if (kind === 'logo') {
+    return <img src="/lidzen-logo.png" alt="" className="finale-logo-art" />;
+  }
+  if (kind === 'claude') {
+    return (
+      <div className="ft-inner ft-claude">
+        <b>&lt;/&gt;</b>
+        <span>655M</span>
+      </div>
+    );
+  }
+  if (kind === 'audio') {
+    return (
+      <div className="ft-inner ft-audio">
+        <Volume2 size={22} />
+        <div className="ft-bars">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'music') {
+    return (
+      <div className="ft-inner ft-music">
+        <span className="ft-art-disc" />
+        <small>Midnight</small>
+      </div>
+    );
+  }
+  if (kind === 'cpu') {
+    return (
+      <div className="ft-inner ft-cpu">
+        <span className="ft-ring" />
+        <b>42%</b>
+      </div>
+    );
+  }
+  if (kind === 'screentime') {
+    return (
+      <div className="ft-inner ft-st">
+        <i style={{ height: '38%' }} />
+        <i style={{ height: '62%' }} />
+        <i style={{ height: '48%' }} />
+        <i className="hi" style={{ height: '88%' }} />
+      </div>
+    );
+  }
+  if (kind === 'clipboard') {
+    return (
+      <div className="ft-inner ft-clip">
+        <span className="ft-clip-line long" />
+        <span className="ft-clip-line" />
+        <span className="ft-clip-line short" />
+      </div>
+    );
+  }
+  if (kind === 'caps') {
+    return (
+      <div className="ft-inner ft-caps">
+        <span className="ft-keycap">⇪</span>
+        <small>ON</small>
+      </div>
+    );
+  }
+  if (kind === 'airdrop') {
+    return (
+      <div className="ft-inner ft-airdrop">
+        <span className="ft-radar r1" />
+        <span className="ft-radar r2" />
+        <Pin size={18} />
+      </div>
+    );
+  }
+  if (kind === 'mirror') {
+    return (
+      <div className="ft-inner ft-mirror">
+        <img src="/mirror-preview.jpg" alt="" />
+      </div>
+    );
+  }
+  if (kind === 'prompter') {
+    return (
+      <div className="ft-inner ft-prompter">
+        <i className="ft-lens" />
+        <span />
+        <span className="mid" />
+        <span />
+      </div>
+    );
+  }
+  return (
+    <div className="ft-inner ft-battery">
+      <BatteryCharging size={22} />
+      <small>86%</small>
+    </div>
+  );
+}
+
+function LidZenLaunchFilm() {
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
+    const onChange = (e) => setReducedMotion(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return (
+    <section className="film-section section" id="launch-film" aria-label="lidZen product film">
+      <div className="film-player">
+        {reducedMotion ? (
+          <img
+            src="/video/lidzen-poster.jpg"
+            alt="lidZen product overview: one-time purchase ₹699 One Mac, ₹999 Two Macs, 100% local, zero telemetry"
+            className="film-video"
+          />
+        ) : (
+          <video
+            className="film-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+            poster="/video/lidzen-poster.jpg"
+            aria-label="lidZen 30-second product walkthrough video"
+          >
+            <source src="/video/lidzen-main.mp4" type="video/mp4" />
+          </video>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function FinaleDropSection() {
+  const sectionRef = useRef(null);
+  const tileRefs = useRef([]);
+  const [dropped, setDropped] = useState(false);
+  const [dropKey, setDropKey] = useState(0);
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return undefined;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDropped(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setDropped(true);
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const setTileTransform = (el, x, y, rot, scale, opacity) => {
+      if (!el) return;
+      el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      el.style.opacity = String(opacity);
+    };
+
+    if (!dropped || reducedMotion) {
+      FINALE_TILES.forEach((tile, idx) => {
+        const el = tileRefs.current[idx];
+        if (!el) return;
+        el.style.willChange = 'auto';
+        if (reducedMotion) {
+          setTileTransform(el, tile.x, tile.y, tile.rot, 1, 1);
+        } else {
+          setTileTransform(el, tile.x, -420, tile.rot * 1.8, 0.92, 0);
+        }
+      });
+      return undefined;
+    }
+
+    const GRAVITY = 2500;
+    const DAMPING = 0.34;
+    const MIN_BOUNCE_VY = 90;
+
+    const bodies = FINALE_TILES.map((tile, idx) => {
+      const spawnDelay = parseFloat(tile.delay) || idx * 0.06;
+      const dir = idx % 2 === 0 ? -1 : 1;
+      return {
+        spawnAt: spawnDelay,
+        active: false,
+        settled: false,
+        bounces: 0,
+        x: tile.x + dir * 16,
+        y: -430 - (idx % 3) * 30,
+        vy: 60,
+        rot: tile.rot + dir * 24,
+        vrot: -dir * 45,
+        targetX: tile.x,
+        targetY: tile.y,
+        targetRot: tile.rot,
+        opacity: 0,
+      };
+    });
+
+    tileRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      el.style.willChange = 'transform, opacity';
+      const b = bodies[idx];
+      setTileTransform(el, b.x, b.y, b.rot, 0.92, 0);
+    });
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    let elapsed = 0;
+
+    const onVisibility = () => {
+      if (!document.hidden) {
+        lastTime = performance.now();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    const step = (now) => {
+      const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 1 / 30);
+      lastTime = now;
+      elapsed += dt;
+
+      let allSettled = true;
+
+      for (let i = 0; i < bodies.length; i += 1) {
+        const b = bodies[i];
+        const el = tileRefs.current[i];
+
+        if (b.settled) continue;
+        allSettled = false;
+
+        if (!b.active) {
+          if (elapsed < b.spawnAt) continue;
+          b.active = true;
+        }
+
+        const prevVy = b.vy;
+        b.vy += GRAVITY * dt;
+        b.y += 0.5 * (prevVy + b.vy) * dt;
+
+        // Smooth fade-in over first 140ms of fall
+        const fallTime = elapsed - b.spawnAt;
+        b.opacity = Math.min(1, fallTime / 0.14);
+
+        // Smoothly steer x and rotation toward resting slot
+        const steer = 1 - Math.exp(-6.5 * dt);
+        b.x += (b.targetX - b.x) * steer;
+        b.rot += b.vrot * dt;
+        b.rot += (b.targetRot - b.rot) * steer;
+        b.vrot *= Math.exp(-5 * dt);
+
+        if (b.y >= b.targetY) {
+          b.y = b.targetY;
+          if (b.bounces < 2 && Math.abs(b.vy) > MIN_BOUNCE_VY) {
+            b.vy = -b.vy * DAMPING;
+            b.vrot += (i % 2 === 0 ? 1 : -1) * Math.min(40, Math.abs(b.vy) * 0.08);
+            b.bounces += 1;
+          } else {
+            b.vy = 0;
+            b.x = b.targetX;
+            b.y = b.targetY;
+            b.rot = b.targetRot;
+            b.opacity = 1;
+            b.settled = true;
+            if (el) el.style.willChange = 'auto';
+          }
+        }
+
+        const scale = b.settled ? 1 : 0.94 + 0.06 * b.opacity;
+        setTileTransform(el, b.x, b.y, b.rot, scale, b.opacity);
+      }
+
+      if (!allSettled) {
+        rafId = window.requestAnimationFrame(step);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(step);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [dropped, dropKey]);
+
+  return (
+    <section
+      ref={sectionRef}
+      className={dropped ? 'finale-section section is-dropped' : 'finale-section section'}
+    >
+      <div className="finale-copy">
+        <h2>Meet your new Mac notch.</h2>
+        <p>One 18 MB native app — ₹699 One Mac · ₹999 Two Macs. No subscriptions.</p>
+        <div className="finale-actions">
+          <a className="button button-obsidian" href="#download">
+            Get lidZen · ₹699
+          </a>
+          <button
+            type="button"
+            className="cinema-btn"
+            onClick={() => {
+              setDropped(true);
+              setDropKey((prev) => prev + 1);
+            }}
+          >
+            Drop again
+          </button>
+        </div>
+      </div>
+
+      <div className="finale-stage" aria-hidden="true">
+        <div className="finale-floor-glow" />
+        <div className="finale-pile">
+          {FINALE_TILES.map((tile, idx) => (
+            <div
+              key={tile.kind}
+              ref={(el) => {
+                tileRefs.current[idx] = el;
+              }}
+              className={`finale-tile finale-kind-${tile.kind}`}
+              style={{
+                '--tx': `${tile.x}px`,
+                '--ty': `${tile.y}px`,
+                '--trot': `${tile.rot}deg`,
+              }}
+              title={tile.label}
+            >
+              <FinaleTileArt kind={tile.kind} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const DOCS_GUIDES = [
+  {
+    id: 'start',
+    group: 'Learn',
+    title: 'Feel at home in lidZen in five minutes',
+    subtitle: 'Six short guides. Each shows how lidZen turns your MacBook notch into a native command center.',
+    steps: [
+      'Open lidZen from your Applications folder — it lives quietly inside your MacBook notch and menu bar (18 MB, zero Electron).',
+      'Hover or click the notch to open Now Playing, Audio Routing, Claude Code usage, Clipboard, or Mirror.',
+      'Choose Big Notch or Floating Dynamic Island style anytime without restarting.',
+    ],
+  },
+  {
+    id: 'install',
+    group: 'Learn',
+    title: 'Install lidZen on Apple Silicon',
+    subtitle: 'Requires Apple Silicon (M1–M4) and macOS 14.4 or later. One-time purchase, no subscriptions.',
+    steps: [
+      'Download lidZen.dmg (₹699 One Mac or ₹999 Two Macs).',
+      'Open lidZen.dmg and drag lidZen to your Applications folder.',
+      'Launch lidZen — zero virtual audio drivers or kernel extensions needed.',
+    ],
+  },
+  {
+    id: 'audio',
+    group: 'Features',
+    title: 'Per-App Audio Routing',
+    subtitle: 'Send Google Chrome to Bluetooth Headphones and Spotify to MacBook Speakers at the exact same time.',
+    steps: [
+      'Open the Audio tab in the notch or menu bar control center.',
+      'Pick a separate output device for any running app using native Core Audio Process Taps.',
+      'Screen & System Audio Recording permission is requested only when you enable Per-App Audio.',
+    ],
+  },
+  {
+    id: 'claude',
+    group: 'Features',
+    title: 'Claude Code & AI Quota Monitoring',
+    subtitle: 'Track tokens today, active streaks, tool calls, sessions, and reset windows across 13 AI tools.',
+    steps: [
+      'Open the Claude Usage tab to view today’s token count, streak, and 48-day consistency heatmap.',
+      'Monitor remaining limits for Claude Code, Codex CLI, ChatGPT, Gemini CLI, Cursor, Ollama, and more.',
+      'Everything is read locally on your Mac with zero telemetry.',
+    ],
+  },
+  {
+    id: 'notch-styles',
+    group: 'Guides',
+    title: 'Big Notch, Floating Island & Live Activities',
+    subtitle: 'Pin any metric to the closed notch or run custom dot-matrix messages across it.',
+    steps: [
+      'Switch between Big Notch (flush to the top bezel) and Floating Dynamic Island.',
+      'Pick any tool to own the resting state (timer, CPU, or Caps Lock flare).',
+      'Use Message Marquee for reminders with Bounce, Wave, Sparkle, Pulse, or Rainbow animations.',
+    ],
+  },
+  {
+    id: 'mirror-prompter',
+    group: 'Guides',
+    title: 'Mirror, Teleprompter & Local Utilities',
+    subtitle: 'Pre-call camera check with ring light, lens-aligned teleprompter, Clipboard search, and Convert & Shelf.',
+    steps: [
+      'Open Mirror for a quick ring-light + rule-of-thirds check; the camera turns off the moment you leave.',
+      'Run Teleprompter right under the camera lens and click anywhere to pause or resume mid-sentence.',
+      'Search Clipboard history, convert images to JPEG/PNG/HEIC/PDF, or AirDrop and .zip from the Shelf.',
+    ],
+  },
+];
+
+function DocsPage({ activeDocId, onSelectDoc, onBackHome, theme, onToggleTheme }) {
+  const currentIdx = Math.max(0, DOCS_GUIDES.findIndex((d) => d.id === activeDocId));
+  const doc = DOCS_GUIDES[currentIdx];
+  const nextDoc = DOCS_GUIDES[(currentIdx + 1) % DOCS_GUIDES.length];
+
+  return (
+    <div className="site-shell docs-shell" data-theme={theme}>
+      <header className="topbar docs-topbar">
+        <button type="button" className="brand docs-brand-btn" onClick={onBackHome}>
+          <img src="/lidzen-logo.png" alt="lidZen logo" className="brand-logo" />
+          <span>lidZen Docs</span>
+        </button>
+        <div className="docs-top-actions">
+          <button type="button" className="cinema-btn" onClick={onBackHome}>
+            ← Back to lidZen
+          </button>
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          >
+            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+          </button>
+          <a
+            className="button button-obsidian button-small"
+            href="#download"
+            onClick={onBackHome}
+          >
+            Get lidZen · ₹699
+          </a>
+        </div>
+      </header>
+
+      <div className="docs-layout section">
+        <aside className="docs-sidebar">
+          {['Learn', 'Features', 'Guides'].map((group) => (
+            <div key={group} className="docs-nav-group">
+              <small>{group}</small>
+              {DOCS_GUIDES.filter((item) => item.group === group).map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={doc.id === item.id ? 'active' : ''}
+                  onClick={() => onSelectDoc(item.id)}
+                >
+                  {item.title}
+                </button>
+              ))}
+            </div>
+          ))}
+        </aside>
+
+        <article className="docs-content">
+          <span className="suite-eyebrow">{doc.group.toUpperCase()}</span>
+          <h1>{doc.title}</h1>
+          <p className="docs-lead">{doc.subtitle}</p>
+
+          <div className="docs-steps">
+            {doc.steps.map((step, idx) => (
+              <div key={idx} className="docs-step-card">
+                <span>0{idx + 1}</span>
+                <p>{step}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="docs-footer-nav">
+            <button type="button" className="cinema-btn" onClick={onBackHome}>
+              ← Back to homepage
+            </button>
+            <button
+              type="button"
+              className="button button-obsidian"
+              onClick={() => onSelectDoc(nextDoc.id)}
+            >
+              Next: {nextDoc.title} →
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  );
+}
+
+function NotchCinemaDemo() {
+  const [phase, setPhase] = useState('full'); // 'full' | 'zoom' | 'open'
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
+  const [cursorPos, setCursorPos] = useState({ x: 64, y: 66 });
+  const [clicking, setClicking] = useState(false);
+
+  const cameraRef = useRef(null);
+  const notchRef = useRef(null);
+  const btnRefs = useRef([]);
+
+  const moveCursorToElement = (el) => {
+    const cam = cameraRef.current;
+    if (!cam || !el) return;
+    const camRect = cam.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    if (!camRect.width || !camRect.height) return;
+    const xPct = ((elRect.left - camRect.left + elRect.width * 0.55) / camRect.width) * 100;
+    const yPct = ((elRect.top - camRect.top + elRect.height * 0.6) / camRect.height) * 100;
+    setCursorPos({ x: xPct, y: yPct });
+  };
+
+  useEffect(() => {
+    if (!autoPlay) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPhase('open');
+      return;
+    }
+
+    let step = 0;
+    let clickTimeout = null;
+    let openTimeout = null;
+
+    const runTick = () => {
+      step = (step + 1) % (CINEMA_FEATURES.length + 2);
+      if (step === 0) {
+        setPhase('full');
+        setActiveIdx(0);
+        setClicking(false);
+        setCursorPos({ x: 64, y: 66 });
+      } else if (step === 1) {
+        setPhase('zoom');
+        setActiveIdx(0);
+        window.requestAnimationFrame(() => moveCursorToElement(notchRef.current));
+      } else if (step === 2) {
+        setPhase('open');
+        setActiveIdx(0);
+        window.requestAnimationFrame(() => moveCursorToElement(btnRefs.current[0]));
+      } else {
+        const nextIdx = (step - 2) % CINEMA_FEATURES.length;
+        setPhase('open');
+        window.requestAnimationFrame(() => {
+          moveCursorToElement(btnRefs.current[nextIdx]);
+          clickTimeout = window.setTimeout(() => {
+            setClicking(true);
+            openTimeout = window.setTimeout(() => {
+              setActiveIdx(nextIdx);
+              setClicking(false);
+            }, 180);
+          }, 520);
+        });
+      }
+    };
+
+    const timer = window.setInterval(runTick, 1900);
+    return () => {
+      window.clearInterval(timer);
+      if (clickTimeout) window.clearTimeout(clickTimeout);
+      if (openTimeout) window.clearTimeout(openTimeout);
+    };
+  }, [autoPlay]);
+
+  const current = CINEMA_FEATURES[activeIdx];
+
+  return (
+    <div className="cinema-wrap">
+      <div className="cinema-header">
+        <span className="suite-eyebrow">LIVE NOTCH WALKTHROUGH</span>
+        <div className="cinema-controls">
+          <button
+            type="button"
+            className="cinema-btn"
+            onClick={() => {
+              setAutoPlay((prev) => !prev);
+              if (autoPlay) setPhase('open');
+            }}
+          >
+            {autoPlay ? 'Pause tour' : 'Resume tour'}
+          </button>
+          <button
+            type="button"
+            className="cinema-btn"
+            onClick={() => {
+              setAutoPlay(true);
+              setPhase('full');
+              setActiveIdx(0);
+              setCursorPos({ x: 64, y: 66 });
+            }}
+          >
+            Replay
+          </button>
+        </div>
+      </div>
+
+      <div className="cinema-screen">
+        <div ref={cameraRef} className={`cinema-camera phase-${phase}`}>
+          {/* Full Mac Desktop Menu Bar */}
+          <div className="cinema-menubar">
+            <div className="cinema-menu-left">
+              <span>Finder</span>
+              <span>File</span>
+              <span>Edit</span>
+              <span>View</span>
+            </div>
+            <div className="cinema-menu-right">
+              <span>Wi-Fi</span>
+              <span>86%</span>
+              <span>Tue 9:41 AM</span>
+            </div>
+          </div>
+
+          {/* Interactive / Animated Notch */}
+          <div
+            ref={notchRef}
+            className={[
+              'cinema-notch',
+              phase === 'open' ? 'is-open' : '',
+              phase === 'open' && current.id === 'mirror' ? 'is-mirror' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+          >
+            <div className="cinema-notch-top">
+              <span className="cinema-cam-dot" />
+              <span className="cinema-notch-title">lidZen</span>
+              <span className="cinema-notch-badge">
+                {phase === 'open' ? current.label : 'Ready'}
+              </span>
+            </div>
+
+            {phase === 'open' && (
+              <div className="cinema-notch-body">
+                <div className="cinema-feature-bar">
+                  {CINEMA_FEATURES.map((item, idx) => (
+                    <button
+                      key={item.id}
+                      ref={(el) => {
+                        btnRefs.current[idx] = el;
+                      }}
+                      type="button"
+                      className={activeIdx === idx ? 'active' : ''}
+                      onClick={() => {
+                        setAutoPlay(false);
+                        setPhase('open');
+                        setActiveIdx(idx);
+                        moveCursorToElement(btnRefs.current[idx]);
+                      }}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="cinema-feature-panel">
+                  {current.id === 'ai-usage' && (
+                    <div className="cinema-live-claude">
+                      <div className="cinema-ai-agents-strip">
+                        <span>Claude</span>
+                        <span>Gemini</span>
+                        <span>Cursor</span>
+                        <span>ChatGPT</span>
+                        <span>DeepSeek</span>
+                        <span>+8 more</span>
+                      </div>
+                      <div className="cinema-claude-top">
+                        <div>
+                          <small>STREAK</small>
+                          <b className="amber">15 days</b>
+                        </div>
+                        <div>
+                          <small>TOKENS TODAY</small>
+                          <b>655.2M</b>
+                        </div>
+                      </div>
+                      <div className="cinema-mini-stats">
+                        <div>
+                          <small>CLAUDE</small>
+                          <b>68% left</b>
+                        </div>
+                        <div>
+                          <small>GEMINI</small>
+                          <b>82% left</b>
+                        </div>
+                        <div>
+                          <small>CURSOR</small>
+                          <b>410 / 500</b>
+                        </div>
+                        <div>
+                          <small>DEEPSEEK</small>
+                          <b>Active</b>
+                        </div>
+                      </div>
+                      <div className="cinema-mini-heatmap">
+                        {Array.from({ length: 48 }).map((_, i) => (
+                          <i
+                            key={i}
+                            className={
+                              SUITE_HEATMAP_HOT.has(i)
+                                ? 'hot'
+                                : SUITE_HEATMAP_MID.has(i)
+                                  ? 'mid'
+                                  : ''
+                            }
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {current.id === 'screentime' && (
+                    <div className="cinema-live-st">
+                      <div className="cinema-st-head">
+                        <span>Today: <b>5h 3m</b></span>
+                        <span>Most used: <b>Claude</b></span>
+                        <span>Apps: <b>17</b></span>
+                      </div>
+                      <div className="cinema-st-grid">
+                        <div className="cinema-st-chart">
+                          <i style={{ height: '28%' }} />
+                          <i style={{ height: '42%' }} />
+                          <i style={{ height: '34%' }} />
+                          <i style={{ height: '56%' }} />
+                          <i style={{ height: '46%' }} />
+                          <i style={{ height: '72%' }} />
+                          <i className="hi" style={{ height: '94%' }} />
+                        </div>
+                        <div className="cinema-st-apps">
+                          <span><b>Claude</b><em>1h 48m</em></span>
+                          <span><b>Chrome</b><em>1h 10m</em></span>
+                          <span><b>Finder</b><em>1h 01m</em></span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {current.id === 'clipboard' && (
+                    <div className="cinema-live-clip">
+                      <div className="cinema-clip-bar">Search clipboard…</div>
+                      <div className="cinema-clip-row">
+                        <b>Image · 2920×1462</b>
+                        <span>Google Chrome · 21m</span>
+                      </div>
+                      <div className="cinema-clip-row">
+                        <b>lidzen.app — Dynamic Notch</b>
+                        <span>12 words · Notes · 24m</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {current.id === 'convert' && (
+                    <div className="cinema-live-convert">
+                      <div className="cinema-conv-pills">
+                        <span className="on">JPEG</span>
+                        <span>PNG</span>
+                        <span>HEIC</span>
+                        <span>PDF</span>
+                      </div>
+                      <div className="cinema-conv-dial">
+                        <span>Quality</span>
+                        <div><i style={{ width: '88%' }} /></div>
+                        <b>88%</b>
+                      </div>
+                      <div className="cinema-conv-actions">
+                        <span>Max 1920px</span>
+                        <span>Save locally</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {current.id === 'shelf' && (
+                    <div className="cinema-live-shelf">
+                      <div className="cinema-shelf-drop">
+                        <span>Drop files here — drag out to Slack, Mail, or Finder</span>
+                      </div>
+                      <div className="cinema-shelf-files">
+                        <div className="cinema-shelf-file">
+                          <b>Deck_Final.pdf</b>
+                          <span>2.4 MB · Drag or Paste</span>
+                        </div>
+                        <div className="cinema-shelf-file">
+                          <b>Hero_Shot.png</b>
+                          <span>840 KB · AirDrop / .zip</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {current.id === 'mirror' && (
+                    <div className="cinema-live-mirror">
+                      <div className="suite-thirds-grid" aria-hidden="true">
+                        <i className="grid-v1" />
+                        <i className="grid-v2" />
+                        <i className="grid-h1" />
+                        <i className="grid-h2" />
+                      </div>
+                      <img src="/mirror-preview.jpg" alt="" />
+                      <span className="cinema-mirror-badge">Ring light on</span>
+                      <span className="cinema-mirror-zoom">1.0×</span>
+                    </div>
+                  )}
+
+                  {current.id === 'prompter' && (
+                    <div className="cinema-live-prompter">
+                      <span className="dim">Welcome everyone to the Q4 demo.</span>
+                      <span className="focus">Today we&apos;re shipping lidZen 1.4,</span>
+                      <span className="dim">so your eyes stay right on the lens.</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Background Mac Desktop Windows (visible in full-screen home view) */}
+          <div className="cinema-desktop">
+            <div className="cinema-win cinema-win-a">
+              <div className="cinema-win-dots">
+                <i />
+                <i />
+                <i />
+              </div>
+              <span>Xcode — lidZen.xcodeproj</span>
+            </div>
+            <div className="cinema-win cinema-win-b">
+              <div className="cinema-win-dots">
+                <i />
+                <i />
+                <i />
+              </div>
+              <span>Notes — Release 1.4</span>
+            </div>
+            <div className="cinema-dock">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+          </div>
+
+          {/* Tracked macOS Cursor */}
+          <div
+            className={clicking ? 'cinema-cursor is-clicking' : 'cinema-cursor'}
+            style={{ left: `${cursorPos.x}%`, top: `${cursorPos.y}%` }}
+            aria-hidden="true"
+          >
+            <svg width="18" height="22" viewBox="0 0 18 22" fill="none">
+              <path
+                d="M2 2v15.5l4.2-4 2.8 6 2.3-1-2.8-6 5.5-.4L2 2Z"
+                fill="#ffffff"
+                stroke="#0b0e14"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function NotchSuiteSection() {
+  const [activeDockTool, setActiveDockTool] = useState(4);
+  const [capsOn, setCapsOn] = useState(true);
+  const [capsManual, setCapsManual] = useState(false);
+
+  useEffect(() => {
+    const syncCapsKey = (event) => {
+      if (typeof event.getModifierState === 'function') {
+        const nextCaps = event.getModifierState('CapsLock');
+        if (event.key === 'CapsLock') {
+          setCapsManual(true);
+          setCapsOn(nextCaps);
+        }
+      }
+    };
+    window.addEventListener('keydown', syncCapsKey);
+    window.addEventListener('keyup', syncCapsKey);
+    return () => {
+      window.removeEventListener('keydown', syncCapsKey);
+      window.removeEventListener('keyup', syncCapsKey);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (capsManual) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setCapsOn((prev) => !prev);
+    }, 2400);
+    return () => window.clearInterval(timer);
+  }, [capsManual]);
+  const [marqueeText, setMarqueeText] = useState('Heads down shipping · Back at 3:30 PM');
+  const [ringLightOn, setRingLightOn] = useState(true);
+  const [mirrorZoom, setMirrorZoom] = useState(false);
+  const [prompterPlaying, setPrompterPlaying] = useState(true);
+  const [notchStyle, setNotchStyle] = useState('island');
+
+  return (
+    <section className="suite-section section" id="suite">
+      <div className="section-heading centered">
+        <div className="eyebrow blue">
+          <Sparkles size={14} /> BUILT-IN NOTCH SUITE
+        </div>
+        <h2>
+          Everything your Mac needs,
+          <br />
+          <span className="muted-heading">living inside the notch.</span>
+        </h2>
+        <p>
+          Claude Code analytics, screen time, clipboard history, local file conversion, AirDrop
+          shelf, live notch alerts, mirror, and teleprompter — all 100% local.
+        </p>
+      </div>
+
+      <NotchCinemaDemo />
+
+      {/* 1. All AI Agents Usage (Full-width featured card) */}
+      <div className="suite-featured-card">
+        <div className="suite-featured-copy">
+          <span className="suite-eyebrow">AI AGENTS &amp; USAGE</span>
+          <h3>All your AI agents, at a glance</h3>
+          <p>
+            Track tokens today, active streaks, tool calls, and remaining limits across Claude,
+            Gemini, Cursor, ChatGPT, DeepSeek, Codex, and Ollama — all in one place.
+          </p>
+          <div className="suite-pill-row">
+            <span>Claude</span>
+            <span>Gemini</span>
+            <span>Cursor</span>
+            <span>ChatGPT</span>
+            <span>DeepSeek</span>
+            <span>Tokens &amp; Streaks</span>
+          </div>
+        </div>
+
+        <div className="suite-ui-frame suite-claude-ui" aria-hidden="true">
+          <div className="suite-ui-top">
+            <span>&lt;/&gt; AI Agents · 13 Connected</span>
+            <span className="suite-top-battery">
+              53% <BatteryCharging size={11} />
+            </span>
+          </div>
+          <div className="suite-claude-stats">
+            <div className="suite-mini-stat">
+              <small>STREAK</small>
+              <strong className="accent-amber">15 days</strong>
+            </div>
+            <div className="suite-mini-stat">
+              <small>TOKENS TODAY</small>
+              <strong>655.2M</strong>
+            </div>
+          </div>
+          <div className="suite-claude-meta">
+            <span>
+              <small>CLAUDE</small>
+              <b>68% left</b>
+            </span>
+            <span>
+              <small>GEMINI</small>
+              <b>82% left</b>
+            </span>
+            <span>
+              <small>CURSOR</small>
+              <b>410 / 500</b>
+            </span>
+            <span>
+              <small>DEEPSEEK</small>
+              <b>Active</b>
+            </span>
+          </div>
+          <div className="suite-heatmap">
+            {Array.from({ length: 48 }).map((_, idx) => (
+              <i
+                key={idx}
+                className={
+                  SUITE_HEATMAP_HOT.has(idx)
+                    ? 'heat-hot'
+                    : SUITE_HEATMAP_MID.has(idx)
+                      ? 'heat-mid'
+                      : ''
+                }
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* 2. Bento Grid of New Capabilities */}
+      <div className="suite-bento-grid">
+        {/* Screen Time */}
+        <article className="suite-card">
+          <div className="suite-ui-frame suite-screentime-ui" aria-hidden="true">
+            <div className="suite-ui-top">
+              <span>Screen Time</span>
+              <span>Today</span>
+            </div>
+            <div className="suite-st-summary">
+              <div>
+                <small>TODAY</small>
+                <strong>5h 3m</strong>
+              </div>
+              <div>
+                <small>MOST USED</small>
+                <strong>Claude</strong>
+              </div>
+              <div>
+                <small>APPS</small>
+                <strong>17</strong>
+              </div>
+            </div>
+            <div className="suite-st-bars">
+              <i style={{ height: '24%' }} />
+              <i style={{ height: '38%' }} />
+              <i style={{ height: '30%' }} />
+              <i style={{ height: '52%' }} />
+              <i style={{ height: '42%' }} />
+              <i style={{ height: '66%' }} />
+              <i className="active" style={{ height: '92%' }} />
+            </div>
+          </div>
+          <h4>Where the day actually went</h4>
+          <p>
+            Today&apos;s total, your most-used app, and a seven-day chart with the per-app breakdown
+            beside it.
+          </p>
+        </article>
+
+        {/* Clipboard History */}
+        <article className="suite-card">
+          <div className="suite-ui-frame suite-clipboard-ui" aria-hidden="true">
+            <div className="suite-clip-search">Search clipboard…</div>
+            <div className="suite-clip-item">
+              <b>Image</b>
+              <span>2920 × 1462 · Google Chrome · 21m</span>
+            </div>
+            <div className="suite-clip-item">
+              <b>lidzen.app — Dynamic Notch</b>
+              <span>12 words · Notes · 24m</span>
+            </div>
+            <div className="suite-clip-item">
+              <b>hosts</b>
+              <span>FILE · Claude · 29m</span>
+            </div>
+          </div>
+          <h4>Everything you copied, one search away</h4>
+          <p>
+            Text, links, images, and files tagged with source app, word or size count, and time
+            copied. Search, click, paste.
+          </p>
+        </article>
+
+        {/* Convert & Shrink + Shelf AirDrop & Zip */}
+        <article className="suite-card">
+          <div className="suite-ui-frame suite-convert-ui" aria-hidden="true">
+            <div className="suite-ui-top">
+              <span>Convert &amp; Shelf</span>
+              <span>100% Local</span>
+            </div>
+            <div className="suite-format-pills">
+              <span className="active">JPEG</span>
+              <span>PNG</span>
+              <span>HEIC</span>
+              <span>PDF</span>
+            </div>
+            <div className="suite-quality-row">
+              <span>Quality</span>
+              <div className="suite-quality-bar">
+                <i style={{ width: '88%' }} />
+              </div>
+              <b>88%</b>
+            </div>
+            <div className="suite-shelf-actions">
+              <span>AirDrop</span>
+              <span>Pack .zip</span>
+              <span>Unpack</span>
+            </div>
+          </div>
+          <h4>Convert, shrink, AirDrop &amp; zip</h4>
+          <p>
+            Convert images to JPEG, PNG, HEIC, or PDF with a quality dial — plus send Shelf items
+            via AirDrop or pack and unpack .zip files locally.
+          </p>
+        </article>
+
+        {/* Live Activities & Resting State */}
+        <article className="suite-card">
+          <div className="suite-notch-stage" aria-hidden="true">
+            <div className="suite-closed-notch">
+              <span className="suite-notch-timer">
+                <Gauge size={12} />
+              </span>
+              <span className="suite-notch-clock">9:46</span>
+            </div>
+          </div>
+          <h4>Live Activities &amp; resting state</h4>
+          <p>
+            Closed, lidZen is just the notch that&apos;s already there. Put one number on it and any
+            tool can own the resting state.
+          </p>
+        </article>
+
+        {/* Big Notch or Floating Dynamic Island */}
+        <article className="suite-card">
+          <div className="suite-notch-stage suite-shape-stage">
+            <div
+              className={
+                notchStyle === 'island'
+                  ? 'suite-shape-pill is-island'
+                  : 'suite-shape-pill is-notch'
+              }
+              aria-hidden="true"
+            >
+              <span className="suite-shape-dot" />
+              <span className="suite-shape-label">
+                {notchStyle === 'island' ? 'Floating Island' : 'Big Notch'}
+              </span>
+              <span className="suite-shape-wave">
+                <i />
+                <i />
+                <i />
+              </span>
+            </div>
+            <div className="suite-marquee-presets">
+              <button
+                type="button"
+                className={notchStyle === 'notch' ? 'active' : ''}
+                onClick={() => setNotchStyle('notch')}
+              >
+                Big Notch
+              </button>
+              <button
+                type="button"
+                className={notchStyle === 'island' ? 'active' : ''}
+                onClick={() => setNotchStyle('island')}
+              >
+                Floating Island
+              </button>
+            </div>
+          </div>
+          <h4>Big Notch or Floating Island</h4>
+          <p>
+            Choose whether lidZen hugs your MacBook&apos;s notch edge-to-edge or floats cleanly
+            below the menu bar like Dynamic Island.
+          </p>
+        </article>
+
+        {/* Notch Message Marquee */}
+        <article className="suite-card">
+          <div className="suite-notch-stage">
+            <div className="suite-marquee-notch" aria-hidden="true">
+              <div className="suite-marquee-track">
+                <span>{marqueeText}</span>
+                <span>{marqueeText}</span>
+              </div>
+            </div>
+            <div className="suite-marquee-presets">
+              {[
+                'Heads down shipping · Back at 3:30 PM',
+                'On a call · Mic muted',
+                'Coffee break · 10 mins',
+              ].map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  className={marqueeText === preset ? 'active' : ''}
+                  onClick={() => setMarqueeText(preset)}
+                >
+                  {preset.split(' · ')[0]}
+                </button>
+              ))}
+            </div>
+          </div>
+          <h4>Or make it say anything</h4>
+          <p>
+            Run your own status or reminder across the notch — pick a preset above to preview
+            Wave, Pulse, or Rainbow alerts live.
+          </p>
+        </article>
+
+        {/* Caps Lock Banner */}
+        <article className="suite-card">
+          <div className="suite-notch-stage">
+            <button
+              type="button"
+              className={capsOn ? 'suite-caps-notch is-on' : 'suite-caps-notch is-off'}
+              onClick={() => {
+                setCapsManual(true);
+                setCapsOn((prev) => !prev);
+              }}
+            >
+              <span className={capsOn ? 'caps-badge on' : 'caps-badge'}>
+                <span className={capsOn ? 'caps-icon on' : 'caps-icon'}>
+                  <ChevronUp size={11} />
+                </span>
+                Caps Lock
+              </span>
+              <b className={capsOn ? 'caps-state on' : 'caps-state'}>
+                {capsOn ? 'Caps On' : 'Caps Off'}
+              </b>
+            </button>
+          </div>
+          <h4>Caps Lock, in the notch</h4>
+          <p>
+            Flares out wider when Caps Lock turns on and shrinks back when turned off — press Caps
+            Lock or click above to test.
+          </p>
+        </article>
+
+        {/* Mirror */}
+        <article className="suite-card">
+          <div className="suite-ui-frame suite-mirror-ui">
+            <div className={ringLightOn ? 'suite-mirror-ring is-lit' : 'suite-mirror-ring'}>
+              <div className="suite-mirror-controls">
+                <button
+                  type="button"
+                  className="suite-ring-tag"
+                  onClick={() => setRingLightOn((prev) => !prev)}
+                >
+                  {ringLightOn ? 'Ring light on' : 'Ring light off'}
+                </button>
+                <button
+                  type="button"
+                  className="suite-ring-tag"
+                  onClick={() => setMirrorZoom((prev) => !prev)}
+                >
+                  {mirrorZoom ? '1.5×' : '1.0×'}
+                </button>
+              </div>
+              <div className="suite-thirds-grid" aria-hidden="true">
+                <i className="grid-v1" />
+                <i className="grid-v2" />
+                <i className="grid-h1" />
+                <i className="grid-h2" />
+              </div>
+              <img
+                src="/mirror-preview.jpg"
+                alt="Webcam preview showing a man framed inside the Mirror ring light"
+                loading="lazy"
+                className={
+                  [
+                    'suite-mirror-photo',
+                    ringLightOn ? 'lit' : 'dim',
+                    mirrorZoom ? 'zoomed' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')
+                }
+              />
+            </div>
+          </div>
+          <h4>Mirror with ring light</h4>
+          <p>
+            Check your framing before joining a call — toggle the ring light or 1.5× zoom above.
+            The camera switches off the moment you leave.
+          </p>
+        </article>
+
+        {/* Teleprompter */}
+        <article className="suite-card">
+          <div
+            className="suite-ui-frame suite-prompter-ui"
+            role="button"
+            tabIndex={0}
+            aria-label={prompterPlaying ? 'Pause teleprompter preview' : 'Resume teleprompter preview'}
+            onClick={() => setPrompterPlaying((prev) => !prev)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setPrompterPlaying((prev) => !prev);
+              }
+            }}
+          >
+            <div className="suite-prompter-notch" aria-hidden="true">
+              <i className="suite-cam-lens" />
+            </div>
+            <div className="suite-prompter-hud" aria-hidden="true">
+              <span className={prompterPlaying ? 'suite-prompter-status live' : 'suite-prompter-status'}>
+                <i />
+                {prompterPlaying ? 'Scrolling · Click to pause' : 'Paused · Click to resume'}
+              </span>
+            </div>
+            <div className="suite-prompter-viewport" aria-hidden="true">
+              <div className={prompterPlaying ? 'suite-prompter-track' : 'suite-prompter-track paused'}>
+                <p>
+                  <span>Welcome everyone to the Q4 demo.</span>
+                  <span>Today we&apos;re shipping lidZen 1.4,</span>
+                  <span>built natively for Apple Silicon</span>
+                  <span>so your eyes stay right on the lens</span>
+                  <span>while every line glides smoothly.</span>
+                  <span>Click anytime to pause mid-sentence</span>
+                  <span>and pick up right where you left off.</span>
+                </p>
+                <p>
+                  <span>Welcome everyone to the Q4 demo.</span>
+                  <span>Today we&apos;re shipping lidZen 1.4,</span>
+                  <span>built natively for Apple Silicon</span>
+                  <span>so your eyes stay right on the lens</span>
+                  <span>while every line glides smoothly.</span>
+                  <span>Click anytime to pause mid-sentence</span>
+                  <span>and pick up right where you left off.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+          <h4>Teleprompter under the camera</h4>
+          <p>
+            Keep your eyes on the lens the whole time. Click the preview above to pause
+            mid-sentence and resume right where you left off.
+          </p>
+        </article>
+
+        {/* Interactive Quick Tool Switcher */}
+        <article className="suite-card">
+          <div className="suite-dock-stage">
+            <small>{SUITE_DOCK_TOOLS[activeDockTool].label}</small>
+            <div className="suite-tool-dock">
+              {[
+                { icon: Laptop, idx: 0 },
+                { icon: Activity, idx: 1 },
+                { icon: FileBox, idx: 2 },
+                { icon: Pin, idx: 3 },
+                { icon: LayoutGrid, idx: 4 },
+                { icon: Gauge, idx: 5 },
+              ].map(({ icon: Icon, idx }) => (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-label={SUITE_DOCK_TOOLS[idx].label}
+                  className={activeDockTool === idx ? 'active' : ''}
+                  onMouseEnter={() => setActiveDockTool(idx)}
+                  onClick={() => setActiveDockTool(idx)}
+                >
+                  <Icon size={14} />
+                </button>
+              ))}
+            </div>
+          </div>
+          <h4>Instant tool switcher</h4>
+          <p>
+            Hover or click any icon in the notch dock to jump straight between Usage, Clipboard,
+            Shelf, Notes, and Timer.
+          </p>
+        </article>
+      </div>
+    </section>
+  );
+}
 
 function HowItWorksVideo({ t }) {
   const [{ scene, progress: sceneProgress }, setPlayback] = useState({
@@ -1107,216 +2459,209 @@ function HowItWorksVideo({ t }) {
             <span className="wt-wave-blob blob-c" />
           </div>
 
-          {/* Animated macOS Menu Bar */}
-            <div className="wt-mac-menubar">
-              <div className="wt-menu-left">
-                <AppleIcon size={10} />
-                <strong>Finder</strong>
-                <span>File</span>
-                <span>Edit</span>
-                <span>View</span>
-                <span>Go</span>
-                <span>Window</span>
-                <span>Help</span>
-              </div>
-
-              {/* Dynamic Notch inside the video */}
-              <div className={`wt-video-notch ${scene === 2 ? 'expanded' : ''} ${isActivated ? 'alive' : 'dead'}`}>
-                {!isActivated && <span className="wt-dead-cam" />}
-                {isActivated && scene !== 2 && (
-                  <div className="wt-notch-mini-bar">
-                    <span className="wt-mini-art">
-                      <Music2 size={10} />
-                    </span>
-                    <span className="waveform wt-wave-sm">
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                    <span className="wt-mini-temp">48°</span>
-                  </div>
-                )}
-                {scene === 2 && (
-                  <div className="wt-notch-studio-preview">
-                    <div className="wt-nsp-left">
-                      <div className="wt-nsp-art">
-                        <Music2 size={16} />
-                      </div>
-                      <div>
-                        <strong>Midnight City</strong>
-                        <small>M83 · 1:42 / 4:03</small>
-                      </div>
-                    </div>
-                    <div className="wt-nsp-ring">
-                      <b>70%</b>
-                      <small>RAM</small>
-                    </div>
-                    <div className="wt-nsp-cal">
-                      <strong>Dec 2026</strong>
-                      <small>10 · Holiday</small>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="wt-menu-right">
-                <span>86%</span>
-                <span className="wt-menu-icon-txt">◔</span>
-                {isActivated && (
-                  <span className={`wt-menu-lidzen ${scene === 3 ? 'highlighted' : ''}`}>
-                    <img src="/lidzen-logo.png" alt="lidZen" />
-                  </span>
-                )}
-                <span>Tue Dec 6 · 9:41 AM</span>
-              </div>
+          <div className="wt-mac-menubar">
+            <div className="wt-menu-left">
+              <AppleIcon size={10} />
+              <strong>Finder</strong>
+              <span>File</span>
+              <span>Edit</span>
+              <span>View</span>
+              <span>Go</span>
+              <span>Window</span>
+              <span>Help</span>
             </div>
 
-            {/* Realistic Multi-Window macOS Desktop */}
-            <div className="wt-mac-body">
-              <div className="wt-windows-grid">
-                <div className="wt-mac-win wt-win-safari">
-                  <div className="wt-win-head">
-                    <div className="mac-traffic">
-                      <i className="tl-red" />
-                      <i className="tl-yellow" />
-                      <i className="tl-green" />
-                    </div>
-                    <span className="wt-url-pill">
-                      {isActivated ? 'lidzen.app/workspace' : 'apple.com/macos'}
-                    </span>
-                  </div>
-                  <div className="wt-safari-layout">
-                    <div className="wt-safari-side">
-                      <small>WORKSPACE</small>
-                      <span className="active">Overview</span>
-                      <span>Audio Taps</span>
-                      <span>IOKit Vitals</span>
-                      <span>AI Quotas</span>
-                    </div>
-                    <div className="wt-safari-main">
-                      {!isActivated ? (
-                        <div className="wt-boring-state">
-                          <span className="wt-boring-tag">WITHOUT LIDZEN</span>
-                          <strong>Dead notch. Scattered windows.</strong>
-                          <p>
-                            Checking CPU temp, switching speaker output, or tracking AI limits means juggling extra apps.
-                          </p>
-                        </div>
-                      ) : (
-                        <div className="wt-glow-state">
-                          <span className="wt-glow-tag">LIDZEN ACTIVE</span>
-                          <strong>Zero-driver per-app audio &amp; live notch.</strong>
-                          <p>
-                            Every Mac vital, media control, timer, and AI quota lives quietly in your notch and menu bar.
-                          </p>
-                          <div className="wt-glow-pills">
-                            <span>♪ Spotify → Headphones</span>
-                            <span>48°C · 35% CPU</span>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
+            <div className={`wt-video-notch ${scene === 2 ? 'expanded' : ''} ${isActivated ? 'alive' : 'dead'}`}>
+              {!isActivated && <span className="wt-dead-cam" />}
+              {isActivated && scene !== 2 && (
+                <div className="wt-notch-mini-bar">
+                  <span className="wt-mini-art">
+                    <Music2 size={10} />
+                  </span>
+                  <span className="waveform wt-wave-sm">
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="wt-mini-temp">48°</span>
                 </div>
-
-                <div className="wt-mac-win wt-win-notes">
-                  <div className="wt-win-head">
-                    <div className="mac-traffic">
-                      <i className="tl-red" />
-                      <i className="tl-yellow" />
-                      <i className="tl-green" />
-                    </div>
-                    <span>Notes (Today)</span>
-                  </div>
-                  <div className="wt-notes-list">
-                    <strong>Daily Flow</strong>
-                    <span>✓ Finish Core Audio taps</span>
-                    <span>✓ Check Claude Code quota</span>
-                    <span>○ Focus sprint (15:00)</span>
-                  </div>
-                </div>
-
-                <div className="wt-mac-win wt-win-term">
-                  <div className="wt-win-head">
-                    <div className="mac-traffic">
-                      <i className="tl-red" />
-                      <i className="tl-yellow" />
-                      <i className="tl-green" />
-                    </div>
-                    <span>priya@MacBook-Pro (zsh)</span>
-                  </div>
-                  <div className="wt-term-lines">
-                    <div>
-                      <b>~/lidzen</b> swift build -c release
-                    </div>
-                    <div className="muted">✓ Build complete! (1.42s)</div>
-                    <div>
-                      <b>~/lidzen</b> {isActivated ? 'lidZen running · 0W lid-closed' : 'waiting for lidZen...'}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Menu Bar Popover in Scene 3 */}
-              {scene === 3 && (
-                <div className="wt-video-popover">
-                  <div className="wt-pop-tabs">
-                    <span className="active">System</span>
-                    <span>Power</span>
-                    <span>Audio</span>
-                    <span>AI</span>
-                  </div>
-                  <div className="wt-pop-metrics">
-                    <div>
-                      <small>CPU TEMP</small>
-                      <strong>48°C</strong>
-                      <Sparkline color="#e6c994" data={[44, 46, 45, 48, 47, 49, 48]} />
+              )}
+              {scene === 2 && (
+                <div className="wt-notch-studio-preview">
+                  <div className="wt-nsp-left">
+                    <div className="wt-nsp-art">
+                      <Music2 size={16} />
                     </div>
                     <div>
-                      <small>CPU USAGE</small>
-                      <strong>35%</strong>
-                      <Sparkline color="#5f96ff" data={[28, 34, 31, 40, 36, 38, 35]} />
+                      <strong>Midnight City</strong>
+                      <small>M83 · 1:42 / 4:03</small>
                     </div>
                   </div>
-                  <div className="wt-pop-foot">
-                    <span>✓ Per-App Audio Active</span>
-                    <span>68% AI Quota</span>
+                  <div className="wt-nsp-ring">
+                    <b>70%</b>
+                    <small>RAM</small>
+                  </div>
+                  <div className="wt-nsp-cal">
+                    <strong>Dec 2026</strong>
+                    <small>10 · Holiday</small>
                   </div>
                 </div>
               )}
+            </div>
 
-              {/* Realistic macOS Dock */}
-              <div className="wt-mac-dock">
-                <span className="wt-dock-app finder">◠‿◠</span>
-                <span className="wt-dock-app safari">🧭</span>
-                <span className="wt-dock-app notes">📝</span>
-                <span className="wt-dock-app term">&gt;_</span>
-                <span className="wt-dock-app music">♫</span>
-                <span className={`wt-dock-app lidzen ${scene === 1 ? 'launching' : ''}`}>
+            <div className="wt-menu-right">
+              <span>86%</span>
+              <span className="wt-menu-icon-txt">◔</span>
+              {isActivated && (
+                <span className={`wt-menu-lidzen ${scene === 3 ? 'highlighted' : ''}`}>
                   <img src="/lidzen-logo.png" alt="lidZen" />
-                  {isActivated && <i />}
                 </span>
-              </div>
-
-              {/* Animated Cursor */}
-              <div className={`wt-cursor pos-${scene}`} aria-hidden="true">
-                <svg width="18" height="22" viewBox="0 0 18 22" fill="none">
-                  <path
-                    d="M1 1L7 19L10.2 11.8L17 9L1 1Z"
-                    fill="#ffffff"
-                    stroke="#0f172a"
-                    strokeWidth="1.6"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                {scene > 0 && <span className="wt-cursor-ring" />}
-              </div>
+              )}
+              <span>Tue Dec 6 · 9:41 AM</span>
             </div>
           </div>
 
+          <div className="wt-mac-body">
+            <div className="wt-windows-grid">
+              <div className="wt-mac-win wt-win-safari">
+                <div className="wt-win-head">
+                  <div className="mac-traffic">
+                    <i className="tl-red" />
+                    <i className="tl-yellow" />
+                    <i className="tl-green" />
+                  </div>
+                  <span className="wt-url-pill">
+                    {isActivated ? 'lidzen.app/workspace' : 'apple.com/macos'}
+                  </span>
+                </div>
+                <div className="wt-safari-layout">
+                  <div className="wt-safari-side">
+                    <small>WORKSPACE</small>
+                    <span className="active">Overview</span>
+                    <span>Audio Taps</span>
+                    <span>IOKit Vitals</span>
+                    <span>AI Quotas</span>
+                  </div>
+                  <div className="wt-safari-main">
+                    {!isActivated ? (
+                      <div className="wt-boring-state">
+                        <span className="wt-boring-tag">WITHOUT LIDZEN</span>
+                        <strong>Dead notch. Scattered windows.</strong>
+                        <p>
+                          Checking CPU temp, switching speaker output, or tracking AI limits means juggling extra apps.
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="wt-glow-state">
+                        <span className="wt-glow-tag">LIDZEN ACTIVE</span>
+                        <strong>Zero-driver per-app audio &amp; live notch.</strong>
+                        <p>
+                          Every Mac vital, media control, timer, and AI quota lives quietly in your notch and menu bar.
+                        </p>
+                        <div className="wt-glow-pills">
+                          <span>♪ Spotify → Headphones</span>
+                          <span>48°C · 35% CPU</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="wt-mac-win wt-win-notes">
+                <div className="wt-win-head">
+                  <div className="mac-traffic">
+                    <i className="tl-red" />
+                    <i className="tl-yellow" />
+                    <i className="tl-green" />
+                  </div>
+                  <span>Notes (Today)</span>
+                </div>
+                <div className="wt-notes-list">
+                  <strong>Daily Flow</strong>
+                  <span>✓ Finish Core Audio taps</span>
+                  <span>✓ Check Claude Code quota</span>
+                  <span>○ Focus sprint (15:00)</span>
+                </div>
+              </div>
+
+              <div className="wt-mac-win wt-win-term">
+                <div className="wt-win-head">
+                  <div className="mac-traffic">
+                    <i className="tl-red" />
+                    <i className="tl-yellow" />
+                    <i className="tl-green" />
+                  </div>
+                  <span>priya@MacBook-Pro (zsh)</span>
+                </div>
+                <div className="wt-term-lines">
+                  <div>
+                    <b>~/lidzen</b> swift build -c release
+                  </div>
+                  <div className="muted">✓ Build complete! (1.42s)</div>
+                  <div>
+                    <b>~/lidzen</b> {isActivated ? 'lidZen running · 0W lid-closed' : 'waiting for lidZen...'}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {scene === 3 && (
+              <div className="wt-video-popover">
+                <div className="wt-pop-tabs">
+                  <span className="active">System</span>
+                  <span>Power</span>
+                  <span>Audio</span>
+                  <span>AI</span>
+                </div>
+                <div className="wt-pop-metrics">
+                  <div>
+                    <small>CPU TEMP</small>
+                    <strong>48°C</strong>
+                    <Sparkline color="#e6c994" data={[44, 46, 45, 48, 47, 49, 48]} />
+                  </div>
+                  <div>
+                    <small>CPU USAGE</small>
+                    <strong>35%</strong>
+                    <Sparkline color="#5f96ff" data={[28, 34, 31, 40, 36, 38, 35]} />
+                  </div>
+                </div>
+                <div className="wt-pop-foot">
+                  <span>✓ Per-App Audio Active</span>
+                  <span>68% AI Quota</span>
+                </div>
+              </div>
+            )}
+
+            <div className="wt-mac-dock">
+              <span className="wt-dock-app finder">◠‿◠</span>
+              <span className="wt-dock-app safari">🧭</span>
+              <span className="wt-dock-app notes">📝</span>
+              <span className="wt-dock-app term">&gt;_</span>
+              <span className="wt-dock-app music">♫</span>
+              <span className={`wt-dock-app lidzen ${scene === 1 ? 'launching' : ''}`}>
+                <img src="/lidzen-logo.png" alt="lidZen" />
+                {isActivated && <i />}
+              </span>
+            </div>
+
+            <div className={`wt-cursor pos-${scene}`} aria-hidden="true">
+              <svg width="18" height="22" viewBox="0 0 18 22" fill="none">
+                <path
+                  d="M1 1L7 19L10.2 11.8L17 9L1 1Z"
+                  fill="#ffffff"
+                  stroke="#0f172a"
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              {scene > 0 && <span className="wt-cursor-ring" />}
+            </div>
+          </div>
+        </div>
+
         <div className="walkthrough-hud">
-          {/* Step-by-Step Narrator Callout */}
           <div className="wt-narrator" key={`nar-${scene}`}>
             <span className="wt-narrator-badge">{stepInfo.badge}</span>
             <div className="wt-narrator-text">
@@ -1424,6 +2769,12 @@ export default function App() {
   });
   const [openFaq, setOpenFaq] = useState(0);
   const [tick, setTick] = useState(0);
+  const [activeDocId, setActiveDocId] = useState(null);
+
+  const openGuide = (docId) => {
+    setActiveDocId(docId);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -1471,6 +2822,21 @@ export default function App() {
       setNotchState(notchOpenMode);
     }
   };
+
+  if (activeDocId) {
+    return (
+      <DocsPage
+        activeDocId={activeDocId}
+        onSelectDoc={(docId) => openGuide(docId)}
+        onBackHome={() => {
+          setActiveDocId(null);
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }}
+        theme={theme}
+        onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      />
+    );
+  }
 
   return (
     <main className="site-shell" data-theme={theme}>
@@ -1551,7 +2917,7 @@ export default function App() {
             <span className="hero-icon">
               <img src="/lidzen-logo.png" alt="lidZen" className="hero-logo-img" />
             </span>{' '}
-            <span className="gradient-text hero-lidzen-word">lidZen.</span>
+            <span className="hero-solid-accent hero-lidzen-word">lidZen.</span>
           </h1>
           <div className="rotating-label">
             <span className="label-line" /> {t.heroDynamicNotch}{' '}
@@ -1560,10 +2926,13 @@ export default function App() {
           <p className="hero-subtitle">{t.heroSubtitle}</p>
           <div className="hero-actions">
             <a className="button button-obsidian" href={SITE_CONFIG.downloadUrl}>
-              <AppleIcon size={15} /> {t.buyCta} · {priceText}
+              <AppleIcon size={15} /> {t.buyCta} · ₹699
             </a>
             <a className="button button-ghost" href="#demo">
               {t.demoBtn} <ArrowDownRight size={16} />
+            </a>
+            <a className="hero-two-macs-link" href="#pricing">
+              Two Macs · ₹999
             </a>
           </div>
           <div className="hero-note">
@@ -1572,58 +2941,42 @@ export default function App() {
           </div>
         </div>
 
-        <div className="hero-visual" aria-label="A floating MacBook with the lidZen notch">
-          <div className="orbit orbit-a" />
-          <div className="orbit orbit-b" />
-          <div className="macbook-hero">
-            <div className="mac-screen">
-              <div className="screen-top">
-                <span>9:41</span>
-                <span>••• ◉</span>
-              </div>
-              <div className="screen-wallpaper">
-                <div className="desktop-card">
-                  <Activity size={16} />
-                  <span>{t.systemCalm}</span>
-                  <strong>42%</strong>
-                </div>
-              </div>
-              <div className="screen-notch">
-                <span className="mini-wave">
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span>{formatTime(timer)}</span>
-              </div>
-            </div>
-            <div className="mac-base">
-              <div className="keyboard" />
-              <div className="trackpad" />
-            </div>
-          </div>
-          <div className="float-chip chip-temp">
-            <span className="chip-icon amber">
-              <Zap size={13} />
-            </span>
-            <div>
-              <small>{t.chipTemp}</small>
-              <strong>{temp}°C</strong>
-            </div>
-          </div>
-          <div className="float-chip chip-audio">
-            <span className="chip-icon blue">
-              <Volume2 size={13} />
-            </span>
-            <div>
-              <small>{t.chipAudio}</small>
-              <strong>{currentTrack.title}</strong>
-            </div>
-          </div>
+        <div className="hero-visual">
+          <ProductScreen />
         </div>
       </section>
+
+      <section className="stat-tiles-section section" aria-label="Key metrics">
+        <div className="stat-tiles-grid">
+          {[
+            { value: '18 MB', label: 'App size' },
+            { value: '0', label: 'Virtual audio drivers' },
+            { value: '0', label: 'Electron overhead' },
+            { value: '0', label: 'Telemetry' },
+          ].map((tile) => (
+            <div
+              key={tile.label}
+              className="stat-tile-card"
+              onPointerMove={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+                e.currentTarget.style.setProperty('--ry', `${(nx * 6).toFixed(2)}deg`);
+                e.currentTarget.style.setProperty('--rx', `${(-ny * 6).toFixed(2)}deg`);
+              }}
+              onPointerLeave={(e) => {
+                e.currentTarget.style.setProperty('--rx', '0deg');
+                e.currentTarget.style.setProperty('--ry', '0deg');
+              }}
+            >
+              <strong className="stat-tile-value">{tile.value}</strong>
+              <span className="stat-tile-label">{tile.label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <LidZenLaunchFilm />
 
       <section className="demo-section section" id="demo">
         <div className="section-heading centered">
@@ -1958,6 +3311,24 @@ export default function App() {
           </h2>
         </div>
 
+        <div className="audio-3d-highlight">
+          <div className="audio-3d-stage">
+            <div className="audio-3d-col">
+              <div className="audio-3d-card">Google Chrome</div>
+              <div className="audio-3d-card">Spotify</div>
+            </div>
+            <div className="audio-3d-fallback-lines" aria-hidden="true">
+              <ArrowRight size={18} />
+              <ArrowRight size={18} />
+            </div>
+            <div className="audio-3d-col">
+              <div className="audio-3d-card audio-3d-dest">Bluetooth Headphones</div>
+              <div className="audio-3d-card audio-3d-dest">MacBook Speakers</div>
+            </div>
+          </div>
+          <p className="audio-3d-caption">Two apps. Two outputs. At the same time.</p>
+        </div>
+
         <div className="feature-layout">
           <div className="feature-tabs">
             {t.features.map((feature, idx) => (
@@ -2053,6 +3424,8 @@ export default function App() {
         </div>
       </section>
 
+      <NotchSuiteSection />
+
       <section className="pricing-section section" id="pricing">
         <div className="pricing-card">
           <div className="pricing-left">
@@ -2110,7 +3483,21 @@ export default function App() {
             </div>
           </div>
 
-          <div className="pricing-right">
+          <div
+            className={`pricing-right ${licenseTier === 'two' ? 'pricing-best-value' : 'pricing-best-hover'}`}
+            onPointerMove={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+              const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+              e.currentTarget.style.setProperty('--pry', `${(nx * 4).toFixed(2)}deg`);
+              e.currentTarget.style.setProperty('--prx', `${(-ny * 4).toFixed(2)}deg`);
+            }}
+            onPointerLeave={(e) => {
+              e.currentTarget.style.setProperty('--prx', '0deg');
+              e.currentTarget.style.setProperty('--pry', '0deg');
+            }}
+          >
+            {licenseTier === 'two' && <span className="pricing-best-pill">Best value</span>}
             <img src="/lidzen-logo.png" alt="lidZen" className="pricing-logo" />
             <div className="pricing-toggle" role="group" aria-label="License count">
               <button
@@ -2276,13 +3663,63 @@ export default function App() {
         </a>
       </section>
 
-      <footer className="footer">
-        <a className="brand" href="#top">
-          <img src="/lidzen-logo.png" alt="lidZen logo" className="brand-logo" />
-          <span>lidZen</span>
-        </a>
-        <span>{t.footerText}</span>
-        <span>© 2026 lidZen</span>
+      <FinaleDropSection />
+
+      <footer className="footer footer-directory">
+        <div className="footer-columns">
+          <div className="footer-col">
+            <h4>lidZen</h4>
+            <a href="#how-it-works">How it works</a>
+            <a href="#features">Features</a>
+            <a href="#suite">Notch Suite</a>
+            <a href="#demo">Live Demo</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#faq">FAQ</a>
+            <a href="#download">Download</a>
+          </div>
+
+          <div className="footer-col">
+            <h4>Guides</h4>
+            <button type="button" onClick={() => openGuide('start')}>
+              Learn lidZen in 5 minutes
+            </button>
+            <button type="button" onClick={() => openGuide('install')}>
+              Install lidZen
+            </button>
+            <button type="button" onClick={() => openGuide('notch-styles')}>
+              Big Notch &amp; Floating Island
+            </button>
+            <button type="button" onClick={() => openGuide('audio')}>
+              Per-App Audio Routing
+            </button>
+            <button type="button" onClick={() => openGuide('claude')}>
+              Claude Code &amp; AI Quota
+            </button>
+            <button type="button" onClick={() => openGuide('mirror-prompter')}>
+              Mirror &amp; Teleprompter
+            </button>
+          </div>
+
+          <div className="footer-col">
+            <h4>Support</h4>
+            <a href="#pricing">Buy &amp; License (₹699 / ₹999)</a>
+            <a href="#download">Apple Silicon Requirements</a>
+            <a href="#privacy">Zero Telemetry Policy</a>
+            <a href="#faq">Troubleshooting &amp; FAQ</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="mailto:support@lidzen.app">Email support</a>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <a className="brand" href="#top">
+            <img src="/lidzen-logo.png" alt="lidZen logo" className="brand-logo" />
+            <span>lidZen</span>
+          </a>
+          <span>{t.footerText}</span>
+          <span>© 2026 lidZen</span>
+        </div>
       </footer>
     </main>
   );

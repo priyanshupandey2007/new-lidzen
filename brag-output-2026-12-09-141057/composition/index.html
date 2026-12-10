@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b0d12;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="37.4"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="scene-1-host" class="clip scene-host" data-composition-id="scene-1" data-composition-src="compositions/scene-1.html" data-start="0" data-duration="4.2" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-2-host" class="clip scene-host" data-composition-id="scene-2" data-composition-src="compositions/scene-2.html" data-start="4.2" data-duration="5.0" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-3-host" class="clip scene-host" data-composition-id="scene-3" data-composition-src="compositions/scene-3.html" data-start="9.2" data-duration="6.7" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-4-host" class="clip scene-host" data-composition-id="scene-4" data-composition-src="compositions/scene-4.html" data-start="15.9" data-duration="6.4" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-5-host" class="clip scene-host" data-composition-id="scene-5" data-composition-src="compositions/scene-5.html" data-start="22.3" data-duration="7.2" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-6-host" class="clip scene-host" data-composition-id="scene-6" data-composition-src="compositions/scene-6.html" data-start="29.5" data-duration="4.7" data-track-index="0" data-track-kind="graphics"></div>
+      <div id="scene-7-host" class="clip scene-host" data-composition-id="scene-7" data-composition-src="compositions/scene-7.html" data-start="34.2" data-duration="3.2" data-track-index="0" data-track-kind="graphics"></div>
+
+      <audio id="bg-music" data-start="0" data-duration="37.4" data-track-index="1" data-volume="0.12" data-fade-in="0.5" data-fade-out="1.2" src="assets/music/bg.mp3"></audio>
+      <audio id="sfx-notch" data-start="1.6" data-duration="0.3" data-track-index="2" data-volume="0.22" src="assets/sfx/switch2.ogg"></audio>
+      <audio id="vo-1" data-start="0.05" data-duration="3.93" data-track-index="3" data-volume="1.0" src="assets/voice/vo-1.wav"></audio>
+      <audio id="vo-2" data-start="4.25" data-duration="4.72" data-track-index="3" data-volume="1.0" src="assets/voice/vo-2.wav"></audio>
+      <audio id="vo-3" data-start="9.25" data-duration="6.42" data-track-index="3" data-volume="1.0" src="assets/voice/vo-3.wav"></audio>
+      <audio id="vo-4" data-start="15.95" data-duration="6.10" data-track-index="3" data-volume="1.0" src="assets/voice/vo-4.wav"></audio>
+      <audio id="vo-5" data-start="22.35" data-duration="6.91" data-track-index="3" data-volume="1.0" src="assets/voice/vo-5.wav"></audio>
+      <audio id="vo-6" data-start="29.55" data-duration="4.46" data-track-index="3" data-volume="1.0" src="assets/voice/vo-6.wav"></audio>
+      <audio id="vo-7" data-start="34.25" data-duration="2.33" data-track-index="3" data-volume="1.0" src="assets/voice/vo-7.wav"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

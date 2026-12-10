@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background: #f5f6f8;
+      color: #0b0d12;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      overflow: hidden;
+    }
+    .s6-badge {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      background: #dbeafe;
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s6-h2 {
+      font-size: 92px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-align: center;
+    }
+    .s6-h2 span { color: #2563eb; }
+    .s6-pills {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .s6-pills span {
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      font-family: ui-monospace, monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-6" data-start="0" data-duration="4.7" data-width="1920" data-height="1080">
+    <div id="s6-badge" class="s6-badge">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+    </div>
+    <h2 class="s6-h2">Everything stays <span>on your Mac.</span></h2>
+    <div class="s6-pills">
+      <span>ZERO TELEMETRY</span>
+      <span>ZERO DRIVERS</span>
+      <span>SWIFT 6</span>
+      <span>18 MB</span>
+    </div>
+  </div>
+  <script>
+    const root = document.currentScript.parentElement.querySelector("#root");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(root.querySelector("#s6-badge"), { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 0.05)
+      .fromTo(root.querySelector(".s6-h2"), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.2)
+      .fromTo(root.querySelectorAll(".s6-pills span"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.14, ease: "power3.out" }, 0.55);
+    window.__timelines["scene-6"] = tl;
+    tl.seek(0);
+  </script>
+</template>

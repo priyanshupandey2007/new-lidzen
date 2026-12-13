@@ -80,7 +80,7 @@ function isIndiaRegion() {
     }
   });
 
-  return timezone === 'Asia/Kolkata' || hasIndiaLocale;
+  return ['Asia/Kolkata', 'Asia/Calcutta'].includes(timezone) || hasIndiaLocale;
 }
 
 const NAV_LINKS = ['Features', 'Demo', 'Pricing', 'Privacy', 'FAQ', 'Download'];

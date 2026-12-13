@@ -1160,47 +1160,6 @@ function FinaleTileArt({ kind }) {
   );
 }
 
-function LidZenLaunchFilm() {
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mq.matches);
-    const onChange = (e) => setReducedMotion(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
-  return (
-    <section className="film-section section" id="launch-film" aria-label="lidZen product film">
-      <div className="film-player">
-        {reducedMotion ? (
-          <img
-            src="/video/lidzen-poster.jpg"
-            alt="lidZen product overview: one-time purchase, 100% local, zero telemetry"
-            className="film-video"
-          />
-        ) : (
-          <video
-            className="film-video"
-            autoPlay
-            muted
-            loop
-            playsInline
-            controls
-            preload="metadata"
-            poster="/video/lidzen-poster.jpg"
-            aria-label="lidZen 30-second product walkthrough video"
-          >
-            <source src="/video/lidzen-main.mp4" type="video/mp4" />
-          </video>
-        )}
-      </div>
-    </section>
-  );
-}
-
 function FinaleDropSection({ priceOne, priceTwo }) {
   const sectionRef = useRef(null);
   const tileRefs = useRef([]);
@@ -2993,8 +2952,6 @@ export default function App() {
           ))}
         </div>
       </section>
-
-      <LidZenLaunchFilm />
 
       <section className="demo-section section" id="demo">
         <div className="section-heading centered">

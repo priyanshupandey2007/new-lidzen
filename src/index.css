@@ -4218,3 +4218,22 @@
   from { stroke-dashoffset: var(--ps-circumference); }
   to { stroke-dashoffset: var(--ps-offset); }
 }
+
+.share-notice {
+  position: fixed;
+  z-index: 10000;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(92vw, 560px);
+  padding: 13px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  color: #f8fafc;
+  background: #101827;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+  font-size: 13px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

@@ -83,6 +83,12 @@ function isIndiaRegion() {
   return ['Asia/Kolkata', 'Asia/Calcutta'].includes(timezone) || hasIndiaLocale;
 }
 
+function isMacDevice() {
+  const platform = navigator.userAgentData?.platform || navigator.platform || '';
+  const isIPadDesktopMode = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+  return /mac/i.test(platform) && !isIPadDesktopMode;
+}
+
 const NAV_LINKS = ['Features', 'Demo', 'Pricing', 'Privacy', 'FAQ', 'Download'];
 
 const HARDWARE_STATS = [
@@ -1160,7 +1166,7 @@ function FinaleTileArt({ kind }) {
   );
 }
 
-function FinaleDropSection({ priceOne, priceTwo }) {
+function FinaleDropSection({ priceOne, priceTwo, purchaseCtaLabel, onPurchaseClick }) {
   const sectionRef = useRef(null);
   const tileRefs = useRef([]);
   const [dropped, setDropped] = useState(false);
@@ -1329,8 +1335,12 @@ function FinaleDropSection({ priceOne, priceTwo }) {
         <h2>Meet your new Mac notch.</h2>
         <p>One 18 MB native app — {priceOne} One Mac · {priceTwo} Two Macs. No subscriptions.</p>
         <div className="finale-actions">
-          <a className="button button-obsidian" href="#download">
-            Get lidZen · {priceOne}
+          <a
+            className="button button-obsidian"
+            href={isMacDevice() ? SITE_CONFIG.downloadUrl : '#download'}
+            onClick={onPurchaseClick}
+          >
+            {purchaseCtaLabel} · {priceOne}
           </a>
           <button
             type="button"
@@ -1440,7 +1450,7 @@ const DOCS_GUIDES = [
   },
 ];
 
-function DocsPage({ activeDocId, onSelectDoc, onBackHome, theme, onToggleTheme, priceOne, priceTwo }) {
+function DocsPage({ activeDocId, onSelectDoc, onBackHome, theme, onToggleTheme, priceOne, priceTwo, purchaseCtaLabel, onPurchaseClick, shareNotice }) {
   const currentIdx = Math.max(0, DOCS_GUIDES.findIndex((d) => d.id === activeDocId));
   const doc = DOCS_GUIDES[currentIdx];
   const nextDoc = DOCS_GUIDES[(currentIdx + 1) % DOCS_GUIDES.length];
@@ -1466,13 +1476,18 @@ function DocsPage({ activeDocId, onSelectDoc, onBackHome, theme, onToggleTheme, 
           </button>
           <a
             className="button button-obsidian button-small"
-            href="#download"
-            onClick={onBackHome}
+            href={isMacDevice() ? SITE_CONFIG.downloadUrl : '#download'}
+            onClick={(event) => {
+              if (isMacDevice()) onBackHome();
+              onPurchaseClick(event);
+            }}
           >
-            Get lidZen · {priceOne}
+            {purchaseCtaLabel} · {priceOne}
           </a>
         </div>
       </header>
+
+      {shareNotice && <div className="share-notice" role="status">{shareNotice}</div>}
 
       <div className="docs-layout section">
         <aside className="docs-sidebar">
@@ -2743,6 +2758,8 @@ export default function App() {
   const [tick, setTick] = useState(0);
   const [activeDocId, setActiveDocId] = useState(null);
   const [indiaRegion] = useState(isIndiaRegion);
+  const [macDevice] = useState(isMacDevice);
+  const [shareNotice, setShareNotice] = useState('');
 
   const openGuide = (docId) => {
     setActiveDocId(docId);
@@ -2780,11 +2797,18 @@ export default function App() {
     return () => document.removeEventListener('pointerdown', handleOutside);
   }, [langOpen]);
 
+  useEffect(() => {
+    if (!shareNotice) return undefined;
+    const timeout = window.setTimeout(() => setShareNotice(''), 6000);
+    return () => window.clearTimeout(timeout);
+  }, [shareNotice]);
+
   const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
   const activeLang = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
   const priceOne = indiaRegion ? '₹699' : '$6.99';
   const priceTwo = indiaRegion ? '₹999' : '$9.99';
   const priceText = licenseTier === 'one' ? priceOne : priceTwo;
+  const purchaseCtaLabel = macDevice ? t.buyCta : 'Send to your Mac';
   const currentTrack = TRACKS[trackIndex];
   const cpu = 38 + Math.round(Math.sin(tick / 4) * 8);
   const temp = 48 + Math.round(Math.sin(tick / 3) * 2);
@@ -2795,6 +2819,34 @@ export default function App() {
   const handleNotchEnter = () => {
     if (notchState === 'collapsed') {
       setNotchState(notchOpenMode);
+    }
+  };
+
+  const handlePurchaseClick = async (event) => {
+    if (macDevice) return;
+    event.preventDefault();
+
+    const shareUrl = `${window.location.origin}/#download`;
+    const shareData = {
+      title: 'lidZen for Mac',
+      text: 'Send lidZen to your Mac. Open this link on your Mac to download it.',
+      url: shareUrl,
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareNotice('Link copied. Send it to your Mac to download lidZen.');
+    } catch {
+      setShareNotice(`Open this link on your Mac: ${shareUrl}`);
     }
   };
 
@@ -2811,6 +2863,9 @@ export default function App() {
         onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
         priceOne={priceOne}
         priceTwo={priceTwo}
+        purchaseCtaLabel={purchaseCtaLabel}
+        onPurchaseClick={handlePurchaseClick}
+        shareNotice={shareNotice}
       />
     );
   }
@@ -2819,6 +2874,8 @@ export default function App() {
     <main className="site-shell" data-theme={theme}>
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
+
+      {shareNotice && <div className="share-notice" role="status">{shareNotice}</div>}
 
       <header className="topbar">
         <a className="brand" href="#top" aria-label="lidZen home">
@@ -2873,8 +2930,12 @@ export default function App() {
         >
           {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
         </button>
-        <a className="button button-small button-obsidian" href="#pricing">
-          <AppleIcon size={12} /> {t.buyCta} · {priceText}
+        <a
+          className="button button-small button-obsidian"
+          href={macDevice ? '#pricing' : '#download'}
+          onClick={handlePurchaseClick}
+        >
+          <AppleIcon size={12} /> {purchaseCtaLabel} · {priceText}
         </a>
         <button className="mobile-menu" aria-label="Open navigation">
           <Menu size={20} />
@@ -2902,8 +2963,12 @@ export default function App() {
           </div>
           <p className="hero-subtitle">{t.heroSubtitle}</p>
           <div className="hero-actions">
-            <a className="button button-obsidian" href={SITE_CONFIG.downloadUrl}>
-              <AppleIcon size={15} /> {t.buyCta} · {priceOne}
+            <a
+              className="button button-obsidian"
+              href={macDevice ? SITE_CONFIG.downloadUrl : '#download'}
+              onClick={handlePurchaseClick}
+            >
+              <AppleIcon size={15} /> {purchaseCtaLabel} · {priceOne}
             </a>
             <a className="button button-ghost" href="#demo">
               {t.demoBtn} <ArrowDownRight size={16} />
@@ -3494,8 +3559,12 @@ export default function App() {
             <span className="pricing-note">
               one-time purchase, plus tax where it applies
             </span>
-            <a className="button button-obsidian pricing-cta" href={SITE_CONFIG.downloadUrl}>
-              <AppleIcon size={14} /> {t.buyCta} · {priceText}
+            <a
+              className="button button-obsidian pricing-cta"
+              href={macDevice ? SITE_CONFIG.downloadUrl : '#download'}
+              onClick={handlePurchaseClick}
+            >
+              <AppleIcon size={14} /> {purchaseCtaLabel} · {priceText}
               <span className="cta-arrow-circle">
                 <ArrowRight size={12} />
               </span>
@@ -3632,13 +3701,22 @@ export default function App() {
             <p>{t.installSteps[2][1]}</p>
           </div>
         </div>
-        <a className="button button-blue final-cta" href={SITE_CONFIG.downloadUrl}>
-          <Download size={18} /> {t.downloadBtn} (lidZen.dmg){' '}
+        <a
+          className="button button-blue final-cta"
+          href={macDevice ? SITE_CONFIG.downloadUrl : '#download'}
+          onClick={handlePurchaseClick}
+        >
+          <Download size={18} /> {macDevice ? `${t.downloadBtn} (lidZen.dmg)` : purchaseCtaLabel}{' '}
           <ArrowRight size={17} />
         </a>
       </section>
 
-      <FinaleDropSection priceOne={priceOne} priceTwo={priceTwo} />
+      <FinaleDropSection
+        priceOne={priceOne}
+        priceTwo={priceTwo}
+        purchaseCtaLabel={purchaseCtaLabel}
+        onPurchaseClick={handlePurchaseClick}
+      />
 
       <footer className="footer footer-directory">
         <div className="footer-columns">

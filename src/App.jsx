@@ -66,9 +66,22 @@ const TRACKS = [
 const AI_AGENTS = ['Claude Code', 'Codex CLI', 'Gemini CLI', 'Cursor', 'Ollama'];
 
 const SITE_CONFIG = {
-  priceLabel: 'Buy lidZen · $XX',
   downloadUrl: 'lidZen.dmg',
 };
+
+function isIndiaRegion() {
+  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const locales = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const hasIndiaLocale = locales.some((locale) => {
+    try {
+      return new Intl.Locale(locale).region === 'IN';
+    } catch {
+      return false;
+    }
+  });
+
+  return timezone === 'Asia/Kolkata' || hasIndiaLocale;
+}
 
 const NAV_LINKS = ['Features', 'Demo', 'Pricing', 'Privacy', 'FAQ', 'Download'];
 
@@ -1165,7 +1178,7 @@ function LidZenLaunchFilm() {
         {reducedMotion ? (
           <img
             src="/video/lidzen-poster.jpg"
-            alt="lidZen product overview: one-time purchase ₹699 One Mac, ₹999 Two Macs, 100% local, zero telemetry"
+            alt="lidZen product overview: one-time purchase, 100% local, zero telemetry"
             className="film-video"
           />
         ) : (
@@ -1188,7 +1201,7 @@ function LidZenLaunchFilm() {
   );
 }
 
-function FinaleDropSection() {
+function FinaleDropSection({ priceOne, priceTwo }) {
   const sectionRef = useRef(null);
   const tileRefs = useRef([]);
   const [dropped, setDropped] = useState(false);
@@ -1355,10 +1368,10 @@ function FinaleDropSection() {
     >
       <div className="finale-copy">
         <h2>Meet your new Mac notch.</h2>
-        <p>One 18 MB native app — ₹699 One Mac · ₹999 Two Macs. No subscriptions.</p>
+        <p>One 18 MB native app — {priceOne} One Mac · {priceTwo} Two Macs. No subscriptions.</p>
         <div className="finale-actions">
           <a className="button button-obsidian" href="#download">
-            Get lidZen · ₹699
+            Get lidZen · {priceOne}
           </a>
           <button
             type="button"
@@ -1417,7 +1430,7 @@ const DOCS_GUIDES = [
     title: 'Install lidZen on Apple Silicon',
     subtitle: 'Requires Apple Silicon (M1–M4) and macOS 14.4 or later. One-time purchase, no subscriptions.',
     steps: [
-      'Download lidZen.dmg (₹699 One Mac or ₹999 Two Macs).',
+      'Download lidZen.dmg (PRICE_ONE One Mac or PRICE_TWO Two Macs).',
       'Open lidZen.dmg and drag lidZen to your Applications folder.',
       'Launch lidZen — zero virtual audio drivers or kernel extensions needed.',
     ],
@@ -1468,7 +1481,7 @@ const DOCS_GUIDES = [
   },
 ];
 
-function DocsPage({ activeDocId, onSelectDoc, onBackHome, theme, onToggleTheme }) {
+function DocsPage({ activeDocId, onSelectDoc, onBackHome, theme, onToggleTheme, priceOne, priceTwo }) {
   const currentIdx = Math.max(0, DOCS_GUIDES.findIndex((d) => d.id === activeDocId));
   const doc = DOCS_GUIDES[currentIdx];
   const nextDoc = DOCS_GUIDES[(currentIdx + 1) % DOCS_GUIDES.length];
@@ -1497,7 +1510,7 @@ function DocsPage({ activeDocId, onSelectDoc, onBackHome, theme, onToggleTheme }
             href="#download"
             onClick={onBackHome}
           >
-            Get lidZen · ₹699
+            Get lidZen · {priceOne}
           </a>
         </div>
       </header>
@@ -1530,7 +1543,7 @@ function DocsPage({ activeDocId, onSelectDoc, onBackHome, theme, onToggleTheme }
             {doc.steps.map((step, idx) => (
               <div key={idx} className="docs-step-card">
                 <span>0{idx + 1}</span>
-                <p>{step}</p>
+                <p>{step.replace('PRICE_ONE', priceOne).replace('PRICE_TWO', priceTwo)}</p>
               </div>
             ))}
           </div>
@@ -2770,6 +2783,7 @@ export default function App() {
   const [openFaq, setOpenFaq] = useState(0);
   const [tick, setTick] = useState(0);
   const [activeDocId, setActiveDocId] = useState(null);
+  const [indiaRegion] = useState(isIndiaRegion);
 
   const openGuide = (docId) => {
     setActiveDocId(docId);
@@ -2809,7 +2823,9 @@ export default function App() {
 
   const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
   const activeLang = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
-  const priceText = licenseTier === 'one' ? '₹699' : '₹999';
+  const priceOne = indiaRegion ? '₹699' : '$6.99';
+  const priceTwo = indiaRegion ? '₹999' : '$9.99';
+  const priceText = licenseTier === 'one' ? priceOne : priceTwo;
   const currentTrack = TRACKS[trackIndex];
   const cpu = 38 + Math.round(Math.sin(tick / 4) * 8);
   const temp = 48 + Math.round(Math.sin(tick / 3) * 2);
@@ -2834,6 +2850,8 @@ export default function App() {
         }}
         theme={theme}
         onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+        priceOne={priceOne}
+        priceTwo={priceTwo}
       />
     );
   }
@@ -2926,13 +2944,13 @@ export default function App() {
           <p className="hero-subtitle">{t.heroSubtitle}</p>
           <div className="hero-actions">
             <a className="button button-obsidian" href={SITE_CONFIG.downloadUrl}>
-              <AppleIcon size={15} /> {t.buyCta} · ₹699
+              <AppleIcon size={15} /> {t.buyCta} · {priceOne}
             </a>
             <a className="button button-ghost" href="#demo">
               {t.demoBtn} <ArrowDownRight size={16} />
             </a>
             <a className="hero-two-macs-link" href="#pricing">
-              Two Macs · ₹999
+              Two Macs · {priceTwo}
             </a>
           </div>
           <div className="hero-note">
@@ -3663,7 +3681,7 @@ export default function App() {
         </a>
       </section>
 
-      <FinaleDropSection />
+      <FinaleDropSection priceOne={priceOne} priceTwo={priceTwo} />
 
       <footer className="footer footer-directory">
         <div className="footer-columns">
@@ -3703,7 +3721,7 @@ export default function App() {
 
           <div className="footer-col">
             <h4>Support</h4>
-            <a href="#pricing">Buy &amp; License (₹699 / ₹999)</a>
+            <a href="#pricing">Buy &amp; License ({priceOne} / {priceTwo})</a>
             <a href="#download">Apple Silicon Requirements</a>
             <a href="#privacy">Zero Telemetry Policy</a>
             <a href="#faq">Troubleshooting &amp; FAQ</a>

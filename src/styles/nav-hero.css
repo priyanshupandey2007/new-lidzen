@@ -35,8 +35,7 @@
 .hero-glow { position: absolute; border-radius: 50%; filter: blur(30px); }
 .hero-glow-a { width: 980px; height: 560px; left: 50%; top: -260px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(58, 86, 245, 0.34), rgba(58, 86, 245, 0.08) 55%, transparent 78%); }
 .hero-glow-b { width: 720px; height: 520px; right: -240px; top: 480px; background: radial-gradient(closest-side, rgba(112, 82, 240, 0.22), transparent 72%); }
-.hero-lines { position: absolute; inset: 0 0 30% 0; background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px); background-size: 84px 84px; -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 22%, #000 5%, transparent 78%); mask-image: radial-gradient(ellipse 62% 58% at 50% 22%, #000 5%, transparent 78%); }
-.hero-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(ellipse 50% 40% at 50% 68%, #000, transparent 72%); mask-image: radial-gradient(ellipse 50% 40% at 50% 68%, #000, transparent 72%); opacity: 0.5; }
+.hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 .hero-inner { position: relative; z-index: 2; max-width: 1240px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .hero-badge { display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.04); font-size: 12.5px; font-weight: 500; color: #b9bfce; backdrop-filter: blur(10px); }

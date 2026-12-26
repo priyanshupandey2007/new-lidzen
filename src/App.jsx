@@ -23,6 +23,7 @@ import {
 import { LANGUAGES, TRANSLATIONS } from './i18n';
 import DocsPage, { DOCS_GUIDES } from './components/DocsPage';
 import HeroVisual from './components/HeroVisual';
+import HeroBackdrop from './components/HeroBackdrop';
 import NotchShowcase from './components/NotchShowcase';
 import { AudioSection, TraySection } from './components/AudioTraySections';
 import HardwareSection from './components/HardwareSection';
@@ -324,8 +325,7 @@ export default function App() {
           <div className="hero-bg" aria-hidden="true">
             <span className="hero-glow hero-glow-a" />
             <span className="hero-glow hero-glow-b" />
-            <span className="hero-lines" />
-            <span className="hero-dots" />
+            <HeroBackdrop />
           </div>
 
           <div className="container hero-inner">

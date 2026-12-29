@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, Download } from 'lucide-react';
-import { AppleIcon } from './ui';
+import { AppleIcon, ThemeToggle } from './ui';
 
 export const DOCS_GUIDES = [
   {
@@ -83,6 +83,8 @@ export default function DocsPage({
   shareNotice,
   downloadHref,
   isMac,
+  theme,
+  onToggleTheme,
 }) {
   const currentIdx = Math.max(0, DOCS_GUIDES.findIndex((d) => d.id === activeDocId));
   const doc = DOCS_GUIDES[currentIdx];
@@ -102,6 +104,7 @@ export default function DocsPage({
           <span>lidZen Docs</span>
         </button>
         <div className="docs-top-actions">
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button type="button" className="btn btn-ghost btn-sm" onClick={onBackHome}>
             <ArrowLeft size={14} /> Back to lidZen
           </button>

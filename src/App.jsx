@@ -32,7 +32,7 @@ import SuiteSection from './components/SuiteSection';
 import AiSection from './components/AiSection';
 import MoreSection from './components/MoreSection';
 import LiveDemo from './components/LiveDemo';
-import { AppleIcon, Reveal, SectionHead } from './components/ui';
+import { AppleIcon, Reveal, SectionHead, ThemeToggle } from './components/ui';
 
 const SITE_CONFIG = {
   downloadUrl: 'lidZen.dmg',
@@ -112,7 +112,17 @@ const MODULE_ICONS = {
   'AI Agents Monitor': Activity,
 };
 
+function getInitialTheme() {
+  if (typeof window === 'undefined') return 'dark';
+  try {
+    return window.localStorage.getItem('lidzen-theme') === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
+
 export default function App() {
+  const [theme, setTheme] = useState(getInitialTheme);
   const [lang, setLang] = useState('en');
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef(null);
@@ -130,6 +140,17 @@ export default function App() {
     'Per-App Audio': false,
     'AI Agents Monitor': true,
   });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem('lidzen-theme', theme);
+    } catch {
+      // Ignore storage failures (private mode, blocked cookies).
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f5f6fb' : '#000000');
+  }, [theme]);
 
   useEffect(() => {
     if (!langOpen) return undefined;
@@ -204,6 +225,10 @@ export default function App() {
     setModules((prev) => ({ ...prev, [name]: !prev[name] }));
   };
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   if (activeDocId) {
     return (
       <DocsPage
@@ -217,6 +242,8 @@ export default function App() {
         shareNotice={shareNotice}
         downloadHref={downloadHref}
         isMac={macDevice}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
     );
   }
@@ -251,6 +278,7 @@ export default function App() {
           </nav>
 
           <div className="topbar-actions">
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
             <div className="lang-switcher" ref={langRef}>
               <button
                 type="button"
@@ -325,7 +353,7 @@ export default function App() {
           <div className="hero-bg" aria-hidden="true">
             <span className="hero-glow hero-glow-a" />
             <span className="hero-glow hero-glow-b" />
-            <HeroBackdrop />
+            <HeroBackdrop theme={theme} />
           </div>
 
           <div className="container hero-inner">

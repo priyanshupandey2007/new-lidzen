@@ -15,6 +15,10 @@
 .desktop-nav a { font-size: 13.5px; font-weight: 500; color: #969cac; transition: color 0.2s; white-space: nowrap; }
 .desktop-nav a:hover { color: #fff; }
 .topbar-actions { display: flex; align-items: center; gap: 10px; }
+.theme-toggle { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: #c3c8d6; flex: none; transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s; }
+.theme-toggle:hover { border-color: rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.07); color: #fff; }
+.theme-toggle:active { transform: scale(0.94); }
+.theme-toggle svg { pointer-events: none; }
 .lang-switcher { position: relative; }
 .lang-trigger { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: #c3c8d6; font-size: 12.5px; transition: border-color 0.2s, background 0.2s; }
 .lang-trigger:hover, .lang-trigger.open { border-color: rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.07); }

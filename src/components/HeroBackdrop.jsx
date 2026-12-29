@@ -24,26 +24,58 @@ const AMB_STEP = 18;
 const PALETTE_SIZE = 32;
 const STEP_T = 1 / 60;
 
-const STOPS = [
-  [34, 46, 168],
-  [50, 72, 228],
-  [74, 98, 248],
-  [116, 138, 255],
-  [162, 178, 255],
-  [204, 214, 255],
-  [242, 245, 255],
-];
+function makePalette(stops) {
+  return Array.from({ length: PALETTE_SIZE }, (_, i) => {
+    const t = (i / (PALETTE_SIZE - 1)) * (stops.length - 1);
+    const i0 = Math.floor(t);
+    const i1 = Math.min(stops.length - 1, i0 + 1);
+    const k = t - i0;
+    const r = Math.round(stops[i0][0] + (stops[i1][0] - stops[i0][0]) * k);
+    const g = Math.round(stops[i0][1] + (stops[i1][1] - stops[i0][1]) * k);
+    const b = Math.round(stops[i0][2] + (stops[i1][2] - stops[i0][2]) * k);
+    return `rgb(${r}, ${g}, ${b})`;
+  });
+}
 
-const PALETTE = Array.from({ length: PALETTE_SIZE }, (_, i) => {
-  const t = (i / (PALETTE_SIZE - 1)) * (STOPS.length - 1);
-  const i0 = Math.floor(t);
-  const i1 = Math.min(STOPS.length - 1, i0 + 1);
-  const k = t - i0;
-  const r = Math.round(STOPS[i0][0] + (STOPS[i1][0] - STOPS[i0][0]) * k);
-  const g = Math.round(STOPS[i0][1] + (STOPS[i1][1] - STOPS[i0][1]) * k);
-  const b = Math.round(STOPS[i0][2] + (STOPS[i1][2] - STOPS[i0][2]) * k);
-  return `rgb(${r}, ${g}, ${b})`;
-});
+/* Dark: deep indigo -> bright periwinkle -> near white.
+ * Light: pale periwinkle -> saturated blue -> deep indigo, so highlights and
+ * energised cells read as rich ink on a light surface. */
+const THEMES = {
+  dark: {
+    palette: makePalette([
+      [34, 46, 168],
+      [50, 72, 228],
+      [74, 98, 248],
+      [116, 138, 255],
+      [162, 178, 255],
+      [204, 214, 255],
+      [242, 245, 255],
+    ]),
+    ambient: (alpha) => `rgba(124, 142, 255, ${alpha.toFixed(3)})`,
+    ambientAlpha: 0.13,
+    spotA: 'rgba(118, 140, 255,',
+    spotB: 'rgba(84, 108, 245,',
+    spotAlphaA: 0.13,
+    spotAlphaB: 0.055,
+  },
+  light: {
+    palette: makePalette([
+      [132, 151, 255],
+      [102, 126, 255],
+      [78, 104, 252],
+      [58, 86, 244],
+      [42, 68, 224],
+      [30, 52, 190],
+      [22, 38, 152],
+    ]),
+    ambient: (alpha) => `rgba(61, 90, 245, ${alpha.toFixed(3)})`,
+    ambientAlpha: 0.2,
+    spotA: 'rgba(61, 90, 245,',
+    spotB: 'rgba(84, 108, 245,',
+    spotAlphaA: 0.08,
+    spotAlphaB: 0.03,
+  },
+};
 
 const clamp = (v, min, max) => (v < min ? min : v > max ? max : v);
 const smooth = (t) => {
@@ -268,8 +300,8 @@ function glyphPaletteIndex(lum) {
   return clamp(Math.round(3 + lum * 22), 0, 26);
 }
 
-function drawRestingGlyph(g, x, y, lum, fade) {
-  g.fillStyle = PALETTE[glyphPaletteIndex(lum)];
+function drawRestingGlyph(g, x, y, lum, fade, palette) {
+  g.fillStyle = palette[glyphPaletteIndex(lum)];
   g.globalAlpha = (0.34 + lum * 0.56) * fade;
   if (lum < 0.28) {
     const s = 1.4 + lum * 1.6;
@@ -287,7 +319,7 @@ function drawRestingGlyph(g, x, y, lum, fade) {
   }
 }
 
-export default function HeroBackdrop() {
+export default function HeroBackdrop({ theme = 'dark' }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -295,6 +327,9 @@ export default function HeroBackdrop() {
     if (!canvas) return undefined;
     const ctx = canvas.getContext('2d');
     if (!ctx) return undefined;
+
+    const themeSpec = THEMES[theme] || THEMES.dark;
+    const palette = themeSpec.palette;
 
     const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reduced = reduceQuery.matches;
@@ -360,7 +395,7 @@ export default function HeroBackdrop() {
         for (let c = 0; c < ambCols; c++) {
           const x = c * AMB_STEP + AMB_STEP / 2;
           if (x > W) continue;
-          ag.fillStyle = `rgba(124, 142, 255, ${(0.13 * yFade).toFixed(3)})`;
+          ag.fillStyle = themeSpec.ambient(themeSpec.ambientAlpha * yFade);
           ag.fillRect(x - 0.85, y - 0.85, 1.7, 1.7);
         }
       }
@@ -401,7 +436,7 @@ export default function HeroBackdrop() {
           const lum = src.lum;
           const baseAlpha = (0.34 + lum * 0.56) * fade * artDim;
           if (baseAlpha < 0.03) continue;
-          drawRestingGlyph(ac, x, y, lum, fade * artDim);
+          drawRestingGlyph(ac, x, y, lum, fade * artDim, palette);
           artDots.push({
             bx: x,
             by: y,
@@ -680,7 +715,7 @@ export default function HeroBackdrop() {
         const y = r * AMB_STEP + AMB_STEP / 2;
         if (y > topH) continue;
         ctx.globalAlpha = Math.min(0.86, e * 0.8);
-        ctx.fillStyle = PALETTE[clamp(Math.round(10 + e * 22), 0, PALETTE_SIZE - 1)];
+        ctx.fillStyle = palette[clamp(Math.round(10 + e * 22), 0, PALETTE_SIZE - 1)];
         if (e > 0.28) {
           const arm = 1.8 + e * 3;
           ctx.fillRect(x - arm, y - 0.55, arm * 2, 1.1);
@@ -717,7 +752,7 @@ export default function HeroBackdrop() {
           const px = d.bx + d.ox;
           const py = d.by + d.oy;
           const en = d.en;
-          ctx.fillStyle = PALETTE[clamp(d.baseIdx + Math.round(en * 12) + 4, 0, PALETTE_SIZE - 1)];
+          ctx.fillStyle = palette[clamp(d.baseIdx + Math.round(en * 12) + 4, 0, PALETTE_SIZE - 1)];
           ctx.globalAlpha = Math.min(0.98, d.baseAlpha + en * 0.55 + 0.1);
           if (en > 0.28) {
             const arm = 1.9 + en * 3;
@@ -748,7 +783,7 @@ export default function HeroBackdrop() {
         const alpha = Math.min(0.95, p.base * pulse + infl * 0.85);
         if (alpha < 0.015) continue;
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = PALETTE[clamp(17 + Math.round(infl * 14), 0, PALETTE_SIZE - 1)];
+        ctx.fillStyle = palette[clamp(17 + Math.round(infl * 14), 0, PALETTE_SIZE - 1)];
         const arm = 2.6 + infl * 2.6;
         ctx.fillRect(p.x - arm, p.y - 0.65, arm * 2, 1.3);
         ctx.fillRect(p.x - 0.65, p.y - arm, 1.3, arm * 2);
@@ -772,7 +807,7 @@ export default function HeroBackdrop() {
         const alpha = Math.min(0.95, s.a * tw + infl * 0.65);
         if (alpha < 0.015) continue;
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = PALETTE[clamp(s.idx + Math.round(infl * 12), 0, PALETTE_SIZE - 1)];
+        ctx.fillStyle = palette[clamp(s.idx + Math.round(infl * 12), 0, PALETTE_SIZE - 1)];
         if (s.flare) {
           const arm = 1.6 + s.r * 0.9 + infl * 2.2;
           ctx.fillRect(s.x - arm, s.y - 0.55, arm * 2, 1.1);
@@ -786,9 +821,9 @@ export default function HeroBackdrop() {
       // 6. Soft spotlight following the pointer
       if (hasPtr) {
         const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 200);
-        g.addColorStop(0, `rgba(118, 140, 255, ${(0.13 * mouse.power).toFixed(3)})`);
-        g.addColorStop(0.5, `rgba(84, 108, 245, ${(0.055 * mouse.power).toFixed(3)})`);
-        g.addColorStop(1, 'rgba(84, 108, 245, 0)');
+        g.addColorStop(0, `${themeSpec.spotA} ${(themeSpec.spotAlphaA * mouse.power).toFixed(3)})`);
+        g.addColorStop(0.5, `${themeSpec.spotB} ${(themeSpec.spotAlphaB * mouse.power).toFixed(3)})`);
+        g.addColorStop(1, `${themeSpec.spotB} 0)`);
         ctx.globalAlpha = 1;
         ctx.fillStyle = g;
         ctx.fillRect(mouse.x - 200, mouse.y - 200, 400, 400);
@@ -941,7 +976,7 @@ export default function HeroBackdrop() {
       if (reduceQuery.removeEventListener) reduceQuery.removeEventListener('change', onReduceChange);
       else if (reduceQuery.removeListener) reduceQuery.removeListener(onReduceChange);
     };
-  }, []);
+  }, [theme]);
 
   return <canvas ref={canvasRef} className="hero-canvas" aria-hidden="true" />;
 }

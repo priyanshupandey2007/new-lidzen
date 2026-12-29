@@ -1,4 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
+
+export function ThemeToggle({ theme, onToggle }) {
+  const nextIsLight = theme !== 'light';
+  const label = nextIsLight ? 'Switch to light theme' : 'Switch to dark theme';
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={onToggle}
+      aria-label={label}
+      title={label}
+    >
+      {nextIsLight ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+    </button>
+  );
+}
 
 export function AppleIcon({ size = 14 }) {
   return (
